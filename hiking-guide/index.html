@@ -63,7 +63,7 @@ footer{margin-top:90px;padding:22px 0 40px;border-top:1px solid var(--line);colo
 .modal{display:none;position:fixed;inset:0;z-index:80;background:#10181088;padding:24px;overflow:auto}.modal.open{display:flex;justify-content:center;align-items:flex-start}.panel{width:min(680px,100%);background:#fff;border-radius:16px;padding:22px;margin:auto}.panel h2{font-size:25px;margin:0 0 15px}.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.panel label{display:block;font-size:11px;color:#72776d;margin:9px 0 4px}.panel input,.panel textarea{width:100%;border:1px solid #e1e3dc;border-radius:8px;padding:9px 10px;background:#faf9f5;font:13px var(--sans);color:var(--ink)}.panel textarea{min-height:82px;resize:vertical}.panel .actions{display:flex;justify-content:flex-end;gap:9px;margin-top:17px}.panel .actions button{border:1px solid #d8ddd4;border-radius:99px;background:#fff;padding:8px 16px;cursor:pointer;font-size:12px}.panel .actions .primary{background:var(--forest);color:#fff;border-color:var(--forest)}
 .sync{font-size:10px;color:#8b8e83;margin-left:8px}
 @media(max-width:900px){.routes{grid-template-columns:repeat(2,minmax(0,1fr))}.atlas{grid-template-columns:1fr}.atlas-visual{min-height:330px}.weekend-grid{grid-template-columns:1fr 1fr}.gear{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:620px){.wrap{width:calc(100% - 36px)}.opening{min-height:100svh;height:100svh}.topline{top:22px}.hero-copy{width:calc(100% - 36px);padding-bottom:130px}.hero-copy h1{font-size:clamp(57px,16vw,88px)}.hero-stats{left:18px;right:18px;bottom:28px;justify-content:flex-start;gap:18px}.hero-stats strong{font-size:21px}.nav .wrap{min-height:54px;gap:12px}.navlinks{gap:12px;font-size:10px}.navlinks a:nth-child(2){display:none}.navbtn{font-size:10px;padding:5px 9px}.section{padding-top:62px}.section-head{display:block}.section-head .side-note{margin-top:14px}.routes{grid-template-columns:1fr}.route-photo{height:190px}.weekend-grid,.transport{grid-template-columns:1fr}.gear{grid-template-columns:repeat(2,1fr)}.atlas-visual{min-height:300px}.atlas-pins{inset:62px 8px 20px;gap:4px}.pin{font-size:9px;padding:5px 7px}.form-grid{grid-template-columns:1fr}.hero-lead{font-size:12px}.scroll-note{display:none}}
+@media(max-width:620px){#amap-container{min-height:640px}.map-legend{left:9px;bottom:9px;padding:7px 8px;font-size:8px}.map-legend-note{display:none}.wrap{width:calc(100% - 36px)}.opening{min-height:100svh;height:100svh}.topline{top:22px}.hero-copy{width:calc(100% - 36px);padding-bottom:130px}.hero-copy h1{font-size:clamp(57px,16vw,88px)}.hero-stats{left:18px;right:18px;bottom:28px;justify-content:flex-start;gap:18px}.hero-stats strong{font-size:21px}.nav .wrap{min-height:54px;gap:12px}.navlinks{gap:12px;font-size:10px}.navlinks a:nth-child(2){display:none}.navbtn{font-size:10px;padding:5px 9px}.section{padding-top:62px}.section-head{display:block}.section-head .side-note{margin-top:14px}.routes{grid-template-columns:1fr}.route-photo{height:190px}.weekend-grid,.transport{grid-template-columns:1fr}.gear{grid-template-columns:repeat(2,1fr)}.atlas-visual{min-height:300px}.atlas-pins{inset:62px 8px 20px;gap:4px}.pin{font-size:9px;padding:5px 7px}.form-grid{grid-template-columns:1fr}.hero-lead{font-size:12px}.scroll-note{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.opening:before{transform:none}}
 
 /* Editorial chapter redesign */
@@ -105,6 +105,13 @@ footer{margin-top:90px;padding:22px 0 40px;border-top:1px solid var(--line);colo
 .atlas-map-shell{width:100vw;margin-left:calc(50% - 50vw);padding:0 clamp(18px,3.5vw,58px)}
 .atlas-map-top,.atlas-map-bottom{display:flex;justify-content:space-between;gap:12px;padding:13px 4px;color:#7c8376;font-size:9px;letter-spacing:.16em}
 .atlas-map{height:75vh;min-height:560px;max-height:900px;position:relative;overflow:hidden;background:#dfe5d9;border:1px solid #cbd4c7}
+/* AMap must have an explicit, non-zero container height */
+#amap-container{position:absolute;inset:0;width:100%;height:100%;min-height:100%;z-index:1;background:#e7e9df}
+.map-load-state{position:absolute;z-index:6;left:50%;top:50%;transform:translate(-50%,-50%);max-width:calc(100% - 32px);padding:10px 15px;border:1px solid #cbd4c7;border-radius:6px;background:#f7f6efed;color:#53634f;font-size:12px;text-align:center;box-shadow:0 4px 18px #24382418;pointer-events:none}
+.map-load-state[hidden]{display:none}
+.map-legend{position:absolute;z-index:5;left:18px;bottom:18px;display:flex;align-items:center;gap:15px;padding:9px 12px;border:1px solid #cbd4c7;border-radius:5px;background:#f7f6efed;color:#53634f;font-size:10px;pointer-events:none}
+.map-legend i{display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;background:#607a5d;border:2px solid #f6f4e9;box-shadow:0 0 0 1px #607a5d;vertical-align:middle}
+.map-legend-note{color:#85877d}
 .terrain-map{width:100%;height:100%;display:block}
 .map-compass{position:absolute;right:28px;top:24px;display:flex;flex-direction:column;align-items:center;color:#4d634c;font:11px var(--serif);gap:2px}.map-compass b{font-size:22px;font-weight:400}
 .map-pin{position:absolute;left:var(--x);top:var(--y);display:flex;align-items:center;gap:6px;transform:translate(-50%,-50%);z-index:3;white-space:nowrap;color:#344a37;font-size:10px;text-shadow:0 1px 0 #f4f2e8;transition:transform .2s}
@@ -413,13 +420,14 @@ function showReelFrame(i){reelSlides.forEach((el,n)=>el.classList.toggle("active
 function playReel(){
   stopReel();
   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){intro.classList.add("title-mode");return}
+  const IMAGE_DURATION=1500;
+  const TITLE_DURATION=8000;
   reelIndex=0;showReelFrame(0);
   function advance(){
-    if(reelIndex<7){reelIndex++;showReelFrame(reelIndex);reelTimer=setTimeout(advance,500);return}
-    intro.classList.add("title-mode");
-    reelTimer=setTimeout(playReel,5000);
+    if(reelIndex<reelSlides.length-1){reelIndex++;showReelFrame(reelIndex);reelTimer=setTimeout(advance,IMAGE_DURATION);return}
+    reelTimer=setTimeout(()=>{intro.classList.add("title-mode");reelTimer=setTimeout(playReel,TITLE_DURATION)},IMAGE_DURATION);
   }
-  reelTimer=setTimeout(advance,500);
+  reelTimer=setTimeout(advance,IMAGE_DURATION);
 }
 playReel();
 $("#editToggle").addEventListener("click",()=>{document.body.classList.toggle("editing");const on=document.body.classList.contains("editing");$("#editToggle").textContent=on?"完成编辑":"编辑攻略";$("#exportBtn").hidden=!on;draw()});
