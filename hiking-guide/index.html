@@ -212,15 +212,15 @@ footer{margin-top:90px;padding:22px 0 40px;border-top:1px solid var(--line);colo
 <body>
 <section class="opening slideshow" id="top" aria-label="Into the Green · 江南山野影像序章">
   <!-- 8-frame seasonal reel: spring → summer → autumn → winter, repeated once -->
-  <div class="slide active" data-season="spring" aria-label="春 · 花开山野" style="--slide-image:url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=2400&q=90')"></div>
-  <div class="slide" data-season="summer" aria-label="夏 · 盛夏绿荫" style="--slide-image:url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2400&q=90')"></div>
-  <div class="slide" data-season="autumn" aria-label="秋 · 金色山林" style="--slide-image:url('https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=2400&q=90')"></div>
-  <div class="slide" data-season="winter" aria-label="冬 · 雪落山脊" style="--slide-image:url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=2400&q=90')"></div>
-  <div class="slide" data-season="spring" aria-label="春 · 林间新绿" style="--slide-image:url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2400&q=90')"></div>
-  <div class="slide" data-season="summer" aria-label="夏 · 溪谷深林" style="--slide-image:url('https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=2400&q=90')"></div>
-  <div class="slide" data-season="autumn" aria-label="秋 · 层林渐染" style="--slide-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2400&q=90')"></div>
-  <div class="slide" data-season="winter" aria-label="冬 · 冬日雪峰" style="--slide-image:url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2400&q=90')"></div>
-  <div class="slide title-scene" style="--slide-image:url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=2400&q=90')"></div>
+  <div class="slide active" data-season="spring" aria-label="春 · 花开山野" style="--slide-image:url('https://images.unsplash.com/photo-1745691635270-62e173bccb98?auto=format&fit=crop&w=2400&q=90')"></div>
+  <div class="slide" data-season="spring" aria-label="春 · 林间花径" style="--slide-image:url('https://images.unsplash.com/photo-1775618205018-6ca57cd46ba7?auto=format&fit=crop&w=2400&q=90')"></div>
+  <div class="slide" data-season="summer" aria-label="夏 · 溪谷清流" style="--slide-image:url('https://images.unsplash.com/photo-1706810693470-f7fef753b396?auto=format&fit=crop&w=2400&q=90')"></div>
+  <div class="slide" data-season="summer" aria-label="夏 · 青苔深林" style="--slide-image:url('https://images.unsplash.com/photo-1677729293222-fee64876d577?auto=format&fit=crop&w=2400&q=90')"></div>
+  <div class="slide" data-season="autumn" aria-label="秋 · 金色林海" style="--slide-image:url('https://images.unsplash.com/photo-1762515993692-7b9946f76858?auto=format&fit=crop&w=2400&q=90')"></div>
+  <div class="slide" data-season="autumn" aria-label="秋 · 落叶山径" style="--slide-image:url('https://images.unsplash.com/photo-1759709790378-c22a02419563?auto=format&fit=crop&w=2400&q=90')"></div>
+  <div class="slide" data-season="winter" aria-label="冬 · 雪落松林" style="--slide-image:url('https://images.unsplash.com/photo-1641804155472-95923918dcc2?auto=format&fit=crop&w=2400&q=90')"></div>
+  <div class="slide" data-season="winter" aria-label="冬 · 雪径幽林" style="--slide-image:url('https://images.unsplash.com/photo-1768215304664-65add5573e3f?auto=format&fit=crop&w=2400&q=90')"></div>
+  <div class="slide title-scene" style="--slide-image:url('https://images.unsplash.com/photo-1745691635270-62e173bccb98?auto=format&fit=crop&w=2400&q=90')"></div>
   <button class="intro-skip" id="skipIntro" type="button" aria-label="Skip intro">SKIP INTRO <span aria-hidden="true">↗</span></button>
   <div class="film-frame" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
@@ -501,7 +501,7 @@ function showTitleScene(){reelSlides.forEach(el=>el.classList.remove("active"));
 function playReel(){
   stopReel();
   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){showTitleScene();return}
-  const IMAGE_DURATION=500;
+  const IMAGE_DURATION=2200;
   const TITLE_DURATION=5000;
   reelIndex=0;showReelFrame(0);
   function advance(){
