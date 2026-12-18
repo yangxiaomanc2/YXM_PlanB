@@ -192,6 +192,21 @@ footer{margin-top:90px;padding:22px 0 40px;border-top:1px solid var(--line);colo
 .intro-skip:hover{background:rgba(255,255,255,.16);border-color:#fff;color:#fff}
 .opening.title-mode .intro-skip{opacity:.72}
 @media(max-width:620px){.opening.slideshow .hero-copy{width:94vw;padding:0 12px}.intro-skip{top:22px;right:18px;padding:8px 12px;font-size:9px}}
+
+/* Jiangnan poetry editorial prologue */
+.prologue-section{padding-top:clamp(72px,9vw,112px)}
+.prologue-heading{max-width:760px;margin:0 auto 46px;text-align:center}
+.prologue-heading .chapter-index{justify-content:center;margin-bottom:28px}
+.prologue-heading .kicker{letter-spacing:.24em;color:#9a795d;font-size:9px;text-transform:uppercase}
+.prologue-heading h2{font-size:clamp(42px,6.5vw,76px);line-height:1.22;letter-spacing:.015em;margin:16px 0 20px}
+.prologue-heading h2 em{font-style:normal;color:#788a70}
+.prologue-heading .intro{max-width:620px;margin:0 auto;font-family:var(--serif);font-size:15px;line-height:2.15;letter-spacing:.035em;color:#77796f}
+.prologue-section .atlas-map-shell{margin-top:0}
+.prologue-story{margin:70px 0 4px;padding-top:34px;border-top:1px solid var(--line)}
+.prologue-story-label{font-size:9px;letter-spacing:.2em;color:#9a795d;margin-bottom:24px}
+.prologue-story .vision-layout{gap:7vw}
+.prologue-story .vision-copy h2{font-size:clamp(34px,4.5vw,54px)}
+@media(max-width:620px){.prologue-heading{margin-bottom:30px}.prologue-heading h2{font-size:clamp(39px,11vw,56px)}.prologue-heading .intro{font-size:13px}.prologue-story{margin-top:48px;padding-top:26px}}
 </style>
 </head>
 <body>
@@ -212,15 +227,20 @@ footer{margin-top:90px;padding:22px 0 40px;border-top:1px solid var(--line);colo
   <div class="gate" aria-hidden="true"></div>
   <div class="hero-copy">
     <h1>Into the <em>Green.</em></h1>
-    <p class="hero-cn">循着山径，走进江南山野。</p>
+    <p class="hero-cn">山有四时，行有归处。</p>
     <p class="hero-lead">A WALK THROUGH THE WILD · JIANGNAN TRAILS</p>
   </div>
 </section>
 <div class="paper">
-<nav class="nav"><div class="wrap"><a class="brand" href="../#contents">YXM Plan B</a><div class="navlinks"><a href="#atlas">地图</a><a href="#vision">愿景</a><a href="#spring">春</a><a href="#summer">夏</a><a href="#autumn">秋</a><a href="#winter">冬</a><a href="#essentials">行前准备</a></div><button class="navbtn" id="editToggle">编辑攻略</button><button class="navbtn" id="exportBtn" hidden>导出</button><span class="sync" id="sync"></span></div></nav>
+<nav class="nav"><div class="wrap"><a class="brand" href="../#contents">YXM Plan B</a><div class="navlinks"><a href="#prologue">序章</a><a href="#spring">春</a><a href="#summer">夏</a><a href="#autumn">秋</a><a href="#winter">冬</a><a href="#essentials">行前准备</a></div><button class="navbtn" id="editToggle">编辑攻略</button><button class="navbtn" id="exportBtn" hidden>导出</button><span class="sync" id="sync"></span></div></nav>
 <main class="wrap">
-<section class="section map-section" id="atlas">
-  <div class="section-head"><div><div class="chapter-index"><span>00</span><span>THE TRAIL ATLAS · JIANGNAN</span></div><h2>一张地图，标记十五次出发。</h2><p class="intro">从苏南丘陵到浙东山地，从竹海古道到森林山脊。先在真实地理底图上认识每条路线所在的山地，再进入路线详情。</p></div><p class="side-note">地图标记为路线所在区域的参考位置，并非精确徒步起点。真实 GPS 轨迹将在取得并核验 GPX 后逐条添加；当前地图不用于导航。</p></div>
+<section class="section map-section prologue-section" id="prologue">
+  <div class="prologue-heading">
+    <div class="chapter-index"><span>00</span><span>PROLOGUE · A POETIC JIANGNAN</span></div>
+    <p class="kicker">A map of paths, a poem of seasons</p>
+    <h2>山川为笺，<br><em>山径为线。</em></h2>
+    <p class="intro">从苏南丘陵到浙东山地，从竹海古道到森林山脊。把江南的山水写进一张地图，也把每一次出发，留成四季里的诗行。</p>
+  </div>
   <div class="atlas-map-shell">
     <div class="atlas-map-top"><span>FIELD MAP Nº 01</span><span>JIANGSU · ZHEJIANG · ANHUI</span><span>AMAP · GEOGRAPHIC REFERENCE</span></div>
     <div class="atlas-map" id="atlas-map">
@@ -231,11 +251,9 @@ footer{margin-top:90px;padding:22px 0 40px;border-top:1px solid var(--line);colo
     <div class="atlas-map-bottom"><span>15 TRAILS / REGIONAL REFERENCE POINTS</span><span>GPS TRACKS WILL BE ADDED AFTER GPX VERIFICATION</span><span>SELECT A MARKER TO EXPLORE ↗</span></div>
   </div>
   <div class="map-caption"><span>THE LANDSCAPE BETWEEN CITY AND WILDERNESS</span><span>江南山径索引 · 地理分布参考</span></div>
-</section>
-
-<section class="section vision-section" id="vision">
-  <div class="chapter-index"><span>01</span><span>OUR VISION · WHY WE WALK</span></div>
-  <div class="vision-layout">
+  <div class="prologue-story">
+    <div class="prologue-story-label">WHY WE WALK · 山野物语</div>
+    <div class="vision-layout">
     <div class="vision-copy"><p class="kicker">A slower way to see the world</p><h2>不是征服一座山，<br><em>而是重新找回与自然的距离。</em></h2>
       <p class="intro">我们想把周末还给山野。从上海出发，不必远行，也能沿着古道穿过竹林，在溪谷边停下来，听风经过树梢。</p>
       <p class="vision-note">这份指南收录江浙沪及周边 15 条山径。我们更在意森林的纵深、古道的质地、路线的完整性，以及一次周末出行能否真正落地。</p>
@@ -243,28 +261,29 @@ footer{margin-top:90px;padding:22px 0 40px;border-top:1px solid var(--line);colo
     </div>
     <div class="vision-gallery"><img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1200&q=85" alt="阳光穿过森林"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=85" alt="林间小径"><img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1000&q=85" alt="森林树冠"></div>
   </div>
+  </div>
 </section>
 
 <section class="section season-section" id="spring" data-season="spring">
-  <div class="season-heading spring-heading"><div><p class="kicker">02 · Spring awakening</p><h2>春日寻径 <em>— Follow the first green.</em></h2><p class="intro">春天的山林从浅绿开始。茶园、梯田和古道边的新叶，让每一步都变得轻盈。</p></div><div class="season-mark">SPRING<br><b>春</b></div></div>
-  <div class="season-photo spring-photo"><span>01 / THE SEASON OF BEGINNINGS</span><b>嫩芽、石阶与渐渐苏醒的山野</b></div><div class="season-routes" id="routes-spring"></div>
+  <div class="season-heading spring-heading"><div><p class="kicker">01 · Spring awakening</p><h2>春山初醒，花信风来 <em>— The First Bloom.</em></h2><p class="intro">春天的山林从浅绿开始。茶园、梯田和古道边的新叶，让每一步都变得轻盈。</p></div><div class="season-mark">SPRING<br><b>春</b></div></div>
+  <div class="season-photo spring-photo"><span>01 / THE FIRST BLOOM</span><b>嫩芽、石阶与渐渐苏醒的山野</b></div><div class="season-routes" id="routes-spring"></div>
 </section>
 <section class="section season-section" id="summer" data-season="summer">
-  <div class="season-heading summer-heading"><div><p class="kicker">03 · Summer in the woods</p><h2>夏入深林 <em>— Find shade, follow water.</em></h2><p class="intro">沿溪谷走进竹海和高山森林。盛夏优先选择林荫充足、补水点明确、能够尽早下撤的路线。</p></div><div class="season-mark">SUMMER<br><b>夏</b></div></div>
-  <div class="season-photo summer-photo"><span>02 / DEEP GREEN ESCAPES</span><b>把盛夏交给溪流与森林</b></div><div class="season-routes" id="routes-summer"></div>
+  <div class="season-heading summer-heading"><div><p class="kicker">02 · Summer in the woods</p><h2>夏木成荫，溪声入梦 <em>— Into the Deep Green.</em></h2><p class="intro">沿溪谷走进竹海和高山森林。盛夏优先选择林荫充足、补水点明确、能够尽早下撤的路线。</p></div><div class="season-mark">SUMMER<br><b>夏</b></div></div>
+  <div class="season-photo summer-photo"><span>02 / INTO THE DEEP GREEN</span><b>把盛夏交给溪流与森林</b></div><div class="season-routes" id="routes-summer"></div>
 </section>
 <section class="section season-section" id="autumn" data-season="autumn">
-  <div class="season-heading autumn-heading"><div><p class="kicker">04 · Autumn trails</p><h2>秋山行记 <em>— Walk into the golden light.</em></h2><p class="intro">天气转凉，山脊视野重新打开。竹林、杉林与湖岸的颜色渐渐沉静，是走长线和古道穿越的好时节。</p></div><div class="season-mark">AUTUMN<br><b>秋</b></div></div>
-  <div class="season-photo autumn-photo"><span>03 / THE CLEAR-AIR SEASON</span><b>山色渐深，远处层林尽染</b></div><div class="season-routes" id="routes-autumn"></div>
+  <div class="season-heading autumn-heading"><div><p class="kicker">03 · Autumn trails</p><h2>秋山染色，晚风拾叶 <em>— The Golden Hours.</em></h2><p class="intro">天气转凉，山脊视野重新打开。竹林、杉林与湖岸的颜色渐渐沉静，是走长线和古道穿越的好时节。</p></div><div class="season-mark">AUTUMN<br><b>秋</b></div></div>
+  <div class="season-photo autumn-photo"><span>03 / THE GOLDEN HOURS</span><b>山色渐深，远处层林尽染</b></div><div class="season-routes" id="routes-autumn"></div>
 </section>
 <section class="section season-section" id="winter" data-season="winter">
-  <div class="season-heading winter-heading"><div><p class="kicker">05 · Winter solitude</p><h2>冬日山野 <em>— Quiet paths, clear horizons.</em></h2><p class="intro">冬日徒步更看重天气窗口、路面状态和下撤条件。选择低温但无冰雪风险的晴朗日子，避免涉水与高海拔结冰路段。</p></div><div class="season-mark">WINTER<br><b>冬</b></div></div>
+  <div class="season-heading winter-heading"><div><p class="kicker">04 · Winter solitude</p><h2>冬雪归山，万籁皆静 <em>— The Quiet Season.</em></h2><p class="intro">冬日徒步更看重天气窗口、路面状态和下撤条件。选择低温但无冰雪风险的晴朗日子，避免涉水与高海拔结冰路段。</p></div><div class="season-mark">WINTER<br><b>冬</b></div></div>
   <div class="season-photo winter-photo"><span>04 / THE QUIET SEASON</span><b>在清冷的空气里，听见山的轮廓</b></div><div class="season-routes" id="routes-winter"></div>
 </section>
 
 <section class="section essentials-section" id="essentials">
-  <div class="chapter-index"><span>06</span><span>TRAIL ESSENTIALS · BEFORE YOU GO</span></div>
-  <h2>准备充分，才能把注意力留给风景。</h2>
+  <div class="chapter-index"><span>05</span><span>TRAIL ESSENTIALS · BEFORE YOU GO</span></div>
+  <h2>一程山水，一份从容。</h2>
   <p class="intro">一次舒服的徒步，不只发生在山里。提前确认天气、路线、交通和装备，给意外留出余量。</p>
   <div class="prep-grid">
     <article class="prep-card prep-weather"><span class="prep-no">01 / WEATHER</span><h3>先看天气，再选路线。</h3><p>查看出发地、山地目的地和返程时段的逐小时预报。留意降雨概率、雷电、大风、体感温度与日落时间；山区天气变化快，出发前一晚和当天早晨各复核一次。</p><a href="https://www.nmc.cn/" target="_blank" rel="noopener">中国天气网 / 中央气象台 ↗</a></article>
