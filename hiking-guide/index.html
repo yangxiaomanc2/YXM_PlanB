@@ -414,6 +414,7 @@ async function initTrailMap(){
   const trackData=await trackResponse.json();
   const verifiedSlugs=new Set(Object.keys(trackData));
   const overlays=[];
+  const trackLines={};
   const markers=MAP_POINTS.map((p,i)=>{
    const track=trackData[p.slug];
    let position=p.coord;
@@ -427,6 +428,7 @@ async function initTrailMap(){
     });
     line.on("click",()=>{trailMap.setFitView([line],false,[70,70,70,70]);const target=document.getElementById("trail-"+p.slug);if(target)target.scrollIntoView({behavior:"smooth",block:"start"})});
     overlays.push(line);
+    trackLines[p.slug]=line;
     const endpoint=(point,label,kind)=>new AMap.Marker({
      position:point,
      content:'<div class="track-endpoint '+kind+'"><i></i><span>'+label+'</span></div>',
@@ -441,7 +443,7 @@ async function initTrailMap(){
    const content='<div class="amap-route-marker" role="button" tabindex="0" aria-label="'+p.title+'，'+p.area+'"><span class="marker-no">'+String(i+1).padStart(2,"0")+'</span><span class="marker-copy"><strong class="marker-title">'+p.title+'</strong><small class="marker-area">'+p.area+(track?" · GPS轨迹":" · 轨迹待核实")+'</small></span></div>';
    const marker=new AMap.Marker({position,content,offset:new AMap.Pixel(-12,-12),title:p.title,zIndex:100+i});
    marker.on("click",()=>{
-    if(track){const path=decodePolylineB64(track.polyline_b64);const line=overlays.find(x=>x instanceof AMap.Polyline && x.getPath && x.getPath().length===path.length);if(line)trailMap.setFitView([line],false,[70,70,70,70]);}
+    if(track&&trackLines[p.slug])trailMap.setFitView([trackLines[p.slug]],false,[70,70,70,70]);
     const target=document.getElementById("trail-"+p.slug);if(target)target.scrollIntoView({behavior:"smooth",block:"start"});
     if(track){
      const info=new AMap.InfoWindow({content:'<div style="min-width:180px;color:#344535;font:12px/1.7 sans-serif"><strong>'+track.name+'</strong><br>GPS轨迹 · '+track.original_points+' 个原始点<br>记录日期：'+track.recorded_at.slice(0,10)+'<br><a href="'+track.source+'" target="_blank" rel="noopener">查看 Wikiloc 原始轨迹 ↗</a></div>',offset:new AMap.Pixel(0,-25)});
