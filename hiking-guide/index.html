@@ -303,10 +303,10 @@ let rows=[],editId=null,activeRegion="all";
 const escapeHTML=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ROUTE_SLUGS={"栖霞坑古道":"qixiakeng","章里古道":"zhangli","莫干山蒋公古道":"mogan","上青古道":"shangqing","盐帮古道":"yanbang","徽杭古道":"huihang","吴越古道":"wuyue","军嶂古道":"junzhang","灵岩山—白马涧山径（灵白线）":"lingbai","覆卮山":"fuzhi","松岭古道":"songling","虞山山脊 / 雄鹰线":"yushan","陆羽古道":"luyu","黄南古道":"huangnan","南黄古道":"nanhuang"};
 const SEASONS={
- spring:{id:"spring",names:["陆羽古道","上青古道","覆卮山","黄南古道"]},
+ spring:{id:"spring",names:["陆羽古道","上青古道","覆卮山"]},
  summer:{id:"summer",names:["章里古道","栖霞坑古道","盐帮古道","吴越古道"]},
- autumn:{id:"autumn",names:["莫干山蒋公古道","军嶂古道","灵岩山—白马涧山径（灵白线）","虞山山脊 / 雄鹰线"]},
- winter:{id:"winter",names:["松岭古道","徽杭古道","南黄古道"]}
+ autumn:{id:"autumn",names:["莫干山蒋公古道","军嶂古道","灵岩山—白马涧山径（灵白线）","徽杭古道","黄南古道"]},
+ winter:{id:"winter",names:["松岭古道","虞山山脊 / 雄鹰线","南黄古道"]}
 };
 function routeRank(d){const s=(d.level||"").toLowerCase();return s.includes("偏轻")||s.includes("轻")?1:s.includes("偏上")||s.includes("较高")?3:2}
 function seasonFor(d){for(const [key,group] of Object.entries(SEASONS))if(group.names.includes(d.title))return key;return "autumn"}
