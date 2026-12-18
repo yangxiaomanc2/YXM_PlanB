@@ -390,7 +390,10 @@ async function initTrailMap(){
   trailMap=new AMap.Map("amap-container",{
    zoom:7,
    center:[120.05,30.35],
-   mapStyle:"amap://styles/whitesmoke",
+   layers:[
+    new AMap.TileLayer.Satellite(),
+    new AMap.TileLayer.RoadNet()
+   ],
    viewMode:"2D",
    pitch:0,
    rotateEnable:false,
