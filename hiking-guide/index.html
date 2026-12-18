@@ -71,8 +71,16 @@ footer{margin-top:90px;padding:22px 0 40px;border-top:1px solid var(--line);colo
 .opening.slideshow{height:100svh;min-height:560px;display:grid;place-items:center;text-align:center;background:#050606}
 .opening.slideshow:before{display:none}
 .opening.slideshow:after{background:radial-gradient(ellipse at center,rgba(0,0,0,.08) 0%,rgba(0,0,0,.28) 62%,rgba(0,0,0,.72) 120%),linear-gradient(180deg,rgba(0,0,0,.18),transparent 45%,rgba(0,0,0,.34))}
-.slide{position:absolute;inset:-3%;z-index:-2;background-image:var(--slide-image);background-position:center;background-size:cover;opacity:0;transform:scale(1.045);filter:saturate(.78) contrast(1.04);transition:opacity .16s linear,transform .5s ease}
+.slide{position:absolute;inset:-3%;z-index:-2;background-image:var(--slide-image);background-position:center;background-size:cover;opacity:0;transform:scale(1.08);filter:saturate(.78) contrast(1.04);transition:opacity 1s ease,transform 7s cubic-bezier(.2,.65,.2,1)}
 .slide.active{opacity:1;transform:scale(1.015)}
+.slide:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.24),rgba(0,0,0,.08) 42%,rgba(0,0,0,.58))}
+.opening .grain{position:absolute;inset:-50%;z-index:5;pointer-events:none;opacity:.14;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E");animation:openingGrain .22s steps(2) infinite;mix-blend-mode:soft-light}
+@keyframes openingGrain{0%{transform:translate(0,0)}25%{transform:translate(2%,-1%)}50%{transform:translate(-1%,2%)}75%{transform:translate(1%,1%)}100%{transform:translate(-2%,-1%)}}
+.opening .gate{position:absolute;inset:0;z-index:7;pointer-events:none;background:#000;animation:openingGate 2.2s cubic-bezier(.7,0,.2,1) forwards}
+.opening .gate:before{content:"";position:absolute;left:50%;top:50%;width:0;height:1px;transform:translate(-50%,-50%);background:rgba(245,224,190,.85);box-shadow:0 0 30px 12px rgba(230,194,143,.25);animation:openingBeam 1.4s .35s ease-out forwards}
+@keyframes openingGate{0%,32%{opacity:1}55%{opacity:.88}100%{opacity:0;visibility:hidden}}
+@keyframes openingBeam{0%{width:0;opacity:0}35%{opacity:1}100%{width:70vw;opacity:0}}
+
 .slide.title-scene{z-index:-2;opacity:0;transition:opacity .3s ease,transform 5s ease}
 .opening.title-mode .slide.title-scene{opacity:1;transform:scale(1.015)}
 .opening.title-mode .slide:not(.title-scene){opacity:0}
@@ -187,6 +195,8 @@ footer{margin-top:90px;padding:22px 0 40px;border-top:1px solid var(--line);colo
   <div class="slide" style="--slide-image:url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=2400&q=88')"></div>
   <div class="slide title-scene" style="--slide-image:url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2400&q=90')"></div>
   <div class="film-frame" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="gate" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
   <div class="hero-copy">
     <h1>Into the <em>Green.</em></h1>
@@ -469,8 +479,8 @@ function showReelFrame(i){reelSlides.forEach((el,n)=>el.classList.toggle("active
 function playReel(){
   stopReel();
   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){intro.classList.add("title-mode");return}
-  const IMAGE_DURATION=1500;
-  const TITLE_DURATION=8000;
+  const IMAGE_DURATION=1000;
+  const TITLE_DURATION=10000;
   reelIndex=0;showReelFrame(0);
   function advance(){
     if(reelIndex<reelSlides.length-1){reelIndex++;showReelFrame(reelIndex);reelTimer=setTimeout(advance,IMAGE_DURATION);return}
