@@ -112,6 +112,14 @@ footer{margin-top:90px;padding:22px 0 40px;border-top:1px solid var(--line);colo
 .map-legend{position:absolute;z-index:5;left:18px;bottom:18px;display:flex;align-items:center;gap:15px;padding:9px 12px;border:1px solid #cbd4c7;border-radius:5px;background:#f7f6efed;color:#53634f;font-size:10px;pointer-events:none}
 .map-legend i{display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;background:#607a5d;border:2px solid #f6f4e9;box-shadow:0 0 0 1px #607a5d;vertical-align:middle}
 .map-legend-note{color:#85877d}
+/* Horizontal trail cards on the map */
+.amap-route-marker{display:inline-flex;flex-direction:row;align-items:center;gap:9px;width:max-content;max-width:190px;min-height:46px;padding:7px 11px 7px 7px;box-sizing:border-box;white-space:normal;writing-mode:horizontal-tb;direction:ltr;background:#fbfaf5;border:1px solid #c8cec0;border-radius:7px;box-shadow:0 3px 12px rgba(39,55,39,.18);cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.amap-route-marker:hover{transform:translateY(-2px);border-color:#71866c;box-shadow:0 6px 16px rgba(39,55,39,.24)}
+.amap-route-marker .marker-no{flex:0 0 27px;width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:#405d43;color:#fffdf4;font:600 10px var(--sans);letter-spacing:.02em}
+.amap-route-marker .marker-copy{display:flex;flex:1 1 auto;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;writing-mode:horizontal-tb}
+.amap-route-marker .marker-title{display:block;color:#293b2d;font:600 12px/1.35 var(--sans);letter-spacing:0;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+.amap-route-marker .marker-area{display:block;color:#7b8274;font:10px/1.25 var(--sans);letter-spacing:.01em;white-space:normal;word-break:keep-all}
+
 .terrain-map{width:100%;height:100%;display:block}
 .map-compass{position:absolute;right:28px;top:24px;display:flex;flex-direction:column;align-items:center;color:#4d634c;font:11px var(--serif);gap:2px}.map-compass b{font-size:22px;font-weight:400}
 .map-pin{position:absolute;left:var(--x);top:var(--y);display:flex;align-items:center;gap:6px;transform:translate(-50%,-50%);z-index:3;white-space:nowrap;color:#344a37;font-size:10px;text-shadow:0 1px 0 #f4f2e8;transition:transform .2s}
@@ -158,7 +166,7 @@ footer{margin-top:90px;padding:22px 0 40px;border-top:1px solid var(--line);colo
 .final-note{margin-top:26px;padding:22px 0;border-top:1px solid var(--line);display:flex;gap:30px;align-items:baseline}
 .final-note span{font-size:9px;letter-spacing:.2em;color:#7b8a72;white-space:nowrap}.final-note p{font:18px var(--serif);color:#566451;margin:0}
 @media(max-width:900px){.vision-layout{grid-template-columns:1fr;gap:28px}.vision-gallery{grid-template-rows:160px 160px}.season-routes{grid-template-columns:repeat(2,minmax(0,1fr))}.amap-route-marker span{font-size:9px;padding:3px 5px}.atlas-map{height:68vh;min-height:520px}}
-@media(max-width:620px){.opening.slideshow{min-height:100svh;height:100svh}.slide-controls{bottom:112px;left:18px}.hero-stats{left:18px;right:18px;bottom:28px}.hero-copy{padding-bottom:170px}.navlinks{gap:10px;overflow-x:auto;max-width:68vw}.navlinks a{white-space:nowrap}.navlinks a:nth-child(n+5){display:inline}.chapter-index{margin-bottom:18px}.vision-gallery{grid-template-rows:130px 130px;gap:8px}.map-section{padding-top:58px}.atlas-map-shell{padding:0 12px}.atlas-map{height:640px;min-height:640px;max-height:none}.atlas-map-top,.atlas-map-bottom{font-size:7px;letter-spacing:.08em}.atlas-map-top span:nth-child(2),.atlas-map-bottom span:nth-child(2){display:none}.amap-route-marker{gap:3px}.amap-route-marker b{width:20px;height:20px;font-size:8px}.amap-route-marker span{max-width:95px;white-space:normal;line-height:1.15;font-size:8px}.map-legend{left:9px;bottom:9px;padding:7px 8px;font-size:8px}.map-legend-note{display:none}.season-heading{align-items:flex-start}.season-heading h2 em{display:block;margin-top:7px;font-size:.42em}.season-mark b{font-size:46px}.season-photo{height:210px;padding:17px}.season-photo b{font-size:19px}.season-routes,.prep-grid{grid-template-columns:1fr}.season-routes .route-photo{height:180px}.packing{padding:20px 17px}.packing-grid{grid-template-columns:1fr}.packing-head{display:block}.packing-head>span{display:block;margin-top:14px}.final-note{display:block}.final-note p{margin-top:8px;font-size:16px}}
+@media(max-width:620px){.opening.slideshow{min-height:100svh;height:100svh}.slide-controls{bottom:112px;left:18px}.hero-stats{left:18px;right:18px;bottom:28px}.hero-copy{padding-bottom:170px}.navlinks{gap:10px;overflow-x:auto;max-width:68vw}.navlinks a{white-space:nowrap}.navlinks a:nth-child(n+5){display:inline}.chapter-index{margin-bottom:18px}.vision-gallery{grid-template-rows:130px 130px;gap:8px}.map-section{padding-top:58px}.atlas-map-shell{padding:0 12px}.atlas-map{height:640px;min-height:640px;max-height:none}.atlas-map-top,.atlas-map-bottom{font-size:7px;letter-spacing:.08em}.atlas-map-top span:nth-child(2),.atlas-map-bottom span:nth-child(2){display:none}.amap-route-marker{gap:6px;max-width:154px;min-height:40px;padding:5px 7px 5px 5px;border-radius:6px}.amap-route-marker .marker-no{flex-basis:23px;width:23px;height:23px;font-size:9px}.amap-route-marker .marker-title{font-size:10px;line-height:1.25}.amap-route-marker .marker-area{font-size:8px;line-height:1.2}.map-legend{left:9px;bottom:9px;padding:7px 8px;font-size:8px}.map-legend-note{display:none}.season-heading{align-items:flex-start}.season-heading h2 em{display:block;margin-top:7px;font-size:.42em}.season-mark b{font-size:46px}.season-photo{height:210px;padding:17px}.season-photo b{font-size:19px}.season-routes,.prep-grid{grid-template-columns:1fr}.season-routes .route-photo{height:180px}.packing{padding:20px 17px}.packing-grid{grid-template-columns:1fr}.packing-head{display:block}.packing-head>span{display:block;margin-top:14px}.final-note{display:block}.final-note p{margin-top:8px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){.slide{transition:none;transform:none}.slide.active{transform:none}.slide-controls{display:none}}
 
 </style>
@@ -358,21 +366,21 @@ async function load(){
 
 
 const MAP_POINTS=[
- {title:"章里古道",slug:"zhangli",coord:[119.45,30.55]},
- {title:"莫干山蒋公古道",slug:"mogan",coord:[119.88,30.59]},
- {title:"陆羽古道",slug:"luyu",coord:[119.78,31.08]},
- {title:"灵岩山—白马涧山径（灵白线）",slug:"lingbai",coord:[120.50,31.24]},
- {title:"军嶂古道",slug:"junzhang",coord:[120.23,31.46]},
- {title:"虞山山脊 / 雄鹰线",slug:"yushan",coord:[120.72,31.67]},
- {title:"松岭古道",slug:"songling",coord:[119.45,31.36]},
- {title:"上青古道",slug:"shangqing",coord:[120.63,29.95]},
- {title:"覆卮山",slug:"fuzhi",coord:[120.82,29.98]},
- {title:"栖霞坑古道",slug:"qixiakeng",coord:[121.28,29.73]},
- {title:"盐帮古道",slug:"yanbang",coord:[120.90,29.45]},
- {title:"吴越古道",slug:"wuyue",coord:[119.16,30.12]},
- {title:"黄南古道",slug:"huangnan",coord:[120.95,28.80]},
- {title:"南黄古道",slug:"nanhuang",coord:[121.00,29.15]},
- {title:"徽杭古道",slug:"huihang",coord:[118.68,30.07]}
+ {title:"章里古道",area:"湖州 · 安吉",slug:"zhangli",coord:[119.45,30.55]},
+ {title:"莫干山蒋公古道",area:"湖州 · 德清",slug:"mogan",coord:[119.88,30.59]},
+ {title:"陆羽古道",area:"湖州 · 长兴",slug:"luyu",coord:[119.78,31.08]},
+ {title:"灵岩山—白马涧山径（灵白线）",area:"苏州 · 吴中",slug:"lingbai",coord:[120.50,31.24]},
+ {title:"军嶂古道",area:"无锡 · 滨湖",slug:"junzhang",coord:[120.23,31.46]},
+ {title:"虞山山脊 / 雄鹰线",area:"苏州 · 常熟",slug:"yushan",coord:[120.72,31.67]},
+ {title:"松岭古道",area:"常州 · 溧阳",slug:"songling",coord:[119.45,31.36]},
+ {title:"上青古道",area:"绍兴 · 柯桥",slug:"shangqing",coord:[120.63,29.95]},
+ {title:"覆卮山",area:"绍兴 · 上虞",slug:"fuzhi",coord:[120.82,29.98]},
+ {title:"栖霞坑古道",area:"宁波 · 奉化",slug:"qixiakeng",coord:[121.28,29.73]},
+ {title:"盐帮古道",area:"绍兴 · 新昌",slug:"yanbang",coord:[120.90,29.45]},
+ {title:"吴越古道",area:"杭州 · 临安",slug:"wuyue",coord:[119.16,30.12]},
+ {title:"黄南古道",area:"台州 · 临海",slug:"huangnan",coord:[120.95,28.80]},
+ {title:"南黄古道",area:"台州 · 天台",slug:"nanhuang",coord:[121.00,29.15]},
+ {title:"徽杭古道",area:"安徽 · 绩溪—浙江临安",slug:"huihang",coord:[118.68,30.07]}
 ];
 let trailMap=null;
 async function initTrailMap(){
@@ -390,7 +398,7 @@ async function initTrailMap(){
    resizeEnable:true
   });
   const markers=MAP_POINTS.map((p,i)=>{
-   const content='<div class="amap-route-marker"><b>'+String(i+1).padStart(2,"0")+'</b><span>'+p.title+'</span></div>';
+   const content='<div class="amap-route-marker" role="button" tabindex="0" aria-label="'+p.title+'，'+p.area+'"><span class="marker-no">'+String(i+1).padStart(2,"0")+'</span><span class="marker-copy"><strong class="marker-title">'+p.title+'</strong><small class="marker-area">'+p.area+'</small></span></div>';
    const marker=new AMap.Marker({
     position:p.coord,
     content,
