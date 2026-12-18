@@ -181,23 +181,35 @@ footer{margin-top:90px;padding:22px 0 40px;border-top:1px solid var(--line);colo
 @media(max-width:620px){.opening.slideshow{min-height:100svh;height:100svh}.slide-controls{bottom:112px;left:18px}.hero-stats{left:18px;right:18px;bottom:28px}.hero-copy{padding-bottom:170px}.navlinks{gap:10px;overflow-x:auto;max-width:68vw}.navlinks a{white-space:nowrap}.navlinks a:nth-child(n+5){display:inline}.chapter-index{margin-bottom:18px}.vision-gallery{grid-template-rows:130px 130px;gap:8px}.map-section{padding-top:58px}.atlas-map-shell{padding:0 12px}.atlas-map{height:640px;min-height:640px;max-height:none}.atlas-map-top,.atlas-map-bottom{font-size:7px;letter-spacing:.08em}.atlas-map-top span:nth-child(2),.atlas-map-bottom span:nth-child(2){display:none}.amap-route-marker{gap:6px;max-width:154px;min-height:40px;padding:5px 7px 5px 5px;border-radius:6px}.amap-route-marker .marker-no{flex-basis:23px;width:23px;height:23px;font-size:9px}.amap-route-marker .marker-title{font-size:10px;line-height:1.25}.amap-route-marker .marker-area{font-size:8px;line-height:1.2}.map-legend{left:9px;bottom:9px;padding:7px 8px;font-size:8px}.map-legend-note{display:none}.season-heading{align-items:flex-start}.season-heading h2 em{display:block;margin-top:7px;font-size:.42em}.season-mark b{font-size:46px}.season-photo{height:210px;padding:17px}.season-photo b{font-size:19px}.season-routes,.prep-grid{grid-template-columns:1fr}.season-routes .route-photo{height:180px}.packing{padding:20px 17px}.packing-grid{grid-template-columns:1fr}.packing-head{display:block}.packing-head>span{display:block;margin-top:14px}.final-note{display:block}.final-note p{margin-top:8px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){.slide{transition:none;transform:none}.slide.active{transform:none}.slide-controls{display:none}}
 
+
+/* Seasonal intro refinements: true viewport centering + visible skip control */
+.opening.slideshow{display:grid;place-items:center;text-align:center}
+.opening.slideshow .hero-copy{width:min(1000px,90vw);margin:0;padding:0 24px;position:relative;left:auto;top:auto;transform:translateY(12px);text-align:center}
+.opening.slideshow.title-mode .hero-copy{transform:translateY(0)}
+.opening.slideshow .hero-copy h1,.opening.slideshow .hero-copy .hero-cn,.opening.slideshow .hero-copy .hero-lead{margin-left:auto;margin-right:auto;text-align:center}
+.opening.slideshow .hero-copy .hero-lead{max-width:100%;white-space:normal}
+.intro-skip{position:absolute;z-index:12;top:clamp(22px,4vh,42px);right:clamp(22px,4vw,58px);border:1px solid rgba(255,255,255,.48);border-radius:999px;padding:9px 15px;background:rgba(8,15,10,.28);color:rgba(255,255,255,.92);font:10px/1 var(--sans);letter-spacing:.17em;cursor:pointer;backdrop-filter:blur(10px);transition:background .2s,border-color .2s,color .2s}
+.intro-skip:hover{background:rgba(255,255,255,.16);border-color:#fff;color:#fff}
+.opening.title-mode .intro-skip{opacity:.72}
+@media(max-width:620px){.opening.slideshow .hero-copy{width:94vw;padding:0 12px}.intro-skip{top:22px;right:18px;padding:8px 12px;font-size:9px}}
 </style>
 </head>
 <body>
 <section class="opening slideshow" id="top" aria-label="Into the Green · 江南山野影像序章">
-  <div class="slide active" style="--slide-image:url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=2400&q=88')"></div>
-  <div class="slide" style="--slide-image:url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2400&q=88')"></div>
-  <div class="slide" style="--slide-image:url('https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=2400&q=88')"></div>
-  <div class="slide" style="--slide-image:url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=2400&q=88')"></div>
-  <div class="slide" style="--slide-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2400&q=88')"></div>
-  <div class="slide" style="--slide-image:url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2400&q=88')"></div>
-  <div class="slide" style="--slide-image:url('https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=2400&q=88')"></div>
-  <div class="slide" style="--slide-image:url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=2400&q=88')"></div>
-  <div class="slide title-scene" style="--slide-image:url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2400&q=90')"></div>
+  <!-- 8-frame seasonal reel: spring → summer → autumn → winter, repeated once -->
+  <div class="slide active" data-season="spring" aria-label="春 · 花开山野" style="--slide-image:url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=2400&q=90')"></div>
+  <div class="slide" data-season="summer" aria-label="夏 · 盛夏绿荫" style="--slide-image:url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2400&q=90')"></div>
+  <div class="slide" data-season="autumn" aria-label="秋 · 金色山林" style="--slide-image:url('https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=2400&q=90')"></div>
+  <div class="slide" data-season="winter" aria-label="冬 · 雪落山脊" style="--slide-image:url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=2400&q=90')"></div>
+  <div class="slide" data-season="spring" aria-label="春 · 林间新绿" style="--slide-image:url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2400&q=90')"></div>
+  <div class="slide" data-season="summer" aria-label="夏 · 溪谷深林" style="--slide-image:url('https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=2400&q=90')"></div>
+  <div class="slide" data-season="autumn" aria-label="秋 · 层林渐染" style="--slide-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2400&q=90')"></div>
+  <div class="slide" data-season="winter" aria-label="冬 · 冬日雪峰" style="--slide-image:url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2400&q=90')"></div>
+  <div class="slide title-scene" style="--slide-image:url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=2400&q=90')"></div>
+  <button class="intro-skip" id="skipIntro" type="button" aria-label="Skip intro">SKIP INTRO <span aria-hidden="true">↗</span></button>
   <div class="film-frame" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
   <div class="gate" aria-hidden="true"></div>
-  <div class="grain" aria-hidden="true"></div>
   <div class="hero-copy">
     <h1>Into the <em>Green.</em></h1>
     <p class="hero-cn">循着山径，走进江南山野。</p>
@@ -472,22 +484,31 @@ async function initTrailMap(){
  }
 }
 
-const intro=$("#top"),reelSlides=[...intro.querySelectorAll(".slide:not(.title-scene)")];
+const intro=$("#top"),reelSlides=[...intro.querySelectorAll(".slide:not(.title-scene)")],titleScene=intro.querySelector(".slide.title-scene"),skipIntro=$("#skipIntro");
 let reelTimer=null,reelIndex=0;
 function stopReel(){if(reelTimer){clearTimeout(reelTimer);reelTimer=null}}
-function showReelFrame(i){reelSlides.forEach((el,n)=>el.classList.toggle("active",n===i));intro.classList.remove("title-mode")}
+function showReelFrame(i){reelSlides.forEach((el,n)=>el.classList.toggle("active",n===i));titleScene.classList.remove("active");intro.classList.remove("title-mode")}
+function showTitleScene(){reelSlides.forEach(el=>el.classList.remove("active"));titleScene.classList.add("active");intro.classList.add("title-mode")}
 function playReel(){
   stopReel();
-  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){intro.classList.add("title-mode");return}
-  const IMAGE_DURATION=1000;
-  const TITLE_DURATION=10000;
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){showTitleScene();return}
+  const IMAGE_DURATION=500;
+  const TITLE_DURATION=5000;
   reelIndex=0;showReelFrame(0);
   function advance(){
     if(reelIndex<reelSlides.length-1){reelIndex++;showReelFrame(reelIndex);reelTimer=setTimeout(advance,IMAGE_DURATION);return}
-    reelTimer=setTimeout(()=>{intro.classList.add("title-mode");reelTimer=setTimeout(playReel,TITLE_DURATION)},IMAGE_DURATION);
+    reelTimer=setTimeout(()=>{
+      showTitleScene();
+      reelTimer=setTimeout(playReel,TITLE_DURATION);
+    },IMAGE_DURATION);
   }
   reelTimer=setTimeout(advance,IMAGE_DURATION);
 }
+skipIntro.addEventListener("click",()=>{
+  stopReel();
+  showTitleScene();
+  reelTimer=setTimeout(playReel,5000);
+});
 playReel();
 $("#editToggle").addEventListener("click",()=>{document.body.classList.toggle("editing");const on=document.body.classList.contains("editing");$("#editToggle").textContent=on?"完成编辑":"编辑攻略";$("#exportBtn").hidden=!on;draw()});
 $("#exportBtn").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(rows,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=PAGE+"-routes.json";a.click();URL.revokeObjectURL(a.href)});
