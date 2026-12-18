@@ -150,8 +150,8 @@ footer{margin-top:90px;padding:22px 0 40px;border-top:1px solid var(--line);colo
 .packing-grid input:checked+span b{text-decoration:line-through;color:#90978b}
 .final-note{margin-top:26px;padding:22px 0;border-top:1px solid var(--line);display:flex;gap:30px;align-items:baseline}
 .final-note span{font-size:9px;letter-spacing:.2em;color:#7b8a72;white-space:nowrap}.final-note p{font:18px var(--serif);color:#566451;margin:0}
-@media(max-width:900px){.vision-layout{grid-template-columns:1fr;gap:28px}.vision-gallery{grid-template-rows:160px 160px}.season-routes{grid-template-columns:repeat(2,minmax(0,1fr))}.map-pin{font-size:9px}.map-pin span{padding:2px 4px}.atlas-map{height:68vh;min-height:520px}}
-@media(max-width:620px){.opening.slideshow{min-height:100svh;height:100svh}.slide-controls{bottom:112px;left:18px}.hero-stats{left:18px;right:18px;bottom:28px}.hero-copy{padding-bottom:170px}.navlinks{gap:10px;overflow-x:auto;max-width:68vw}.navlinks a{white-space:nowrap}.navlinks a:nth-child(n+5){display:inline}.chapter-index{margin-bottom:18px}.vision-gallery{grid-template-rows:130px 130px;gap:8px}.map-section{padding-top:58px}.atlas-map-shell{padding:0 12px}.atlas-map{height:640px;min-height:640px;max-height:none}.atlas-map-top,.atlas-map-bottom{font-size:7px;letter-spacing:.08em}.atlas-map-top span:nth-child(2),.atlas-map-bottom span:nth-child(2){display:none}.map-pin{font-size:8px;gap:3px}.map-pin i{width:20px;height:20px;font-size:8px}.map-pin span{max-width:104px;white-space:normal;line-height:1.15}.map-region-label{font-size:13px}.season-heading{align-items:flex-start}.season-heading h2 em{display:block;margin-top:7px;font-size:.42em}.season-mark b{font-size:46px}.season-photo{height:210px;padding:17px}.season-photo b{font-size:19px}.season-routes,.prep-grid{grid-template-columns:1fr}.season-routes .route-photo{height:180px}.packing{padding:20px 17px}.packing-grid{grid-template-columns:1fr}.packing-head{display:block}.packing-head>span{display:block;margin-top:14px}.final-note{display:block}.final-note p{margin-top:8px;font-size:16px}}
+@media(max-width:900px){.vision-layout{grid-template-columns:1fr;gap:28px}.vision-gallery{grid-template-rows:160px 160px}.season-routes{grid-template-columns:repeat(2,minmax(0,1fr))}.amap-route-marker span{font-size:9px;padding:3px 5px}.atlas-map{height:68vh;min-height:520px}}
+@media(max-width:620px){.opening.slideshow{min-height:100svh;height:100svh}.slide-controls{bottom:112px;left:18px}.hero-stats{left:18px;right:18px;bottom:28px}.hero-copy{padding-bottom:170px}.navlinks{gap:10px;overflow-x:auto;max-width:68vw}.navlinks a{white-space:nowrap}.navlinks a:nth-child(n+5){display:inline}.chapter-index{margin-bottom:18px}.vision-gallery{grid-template-rows:130px 130px;gap:8px}.map-section{padding-top:58px}.atlas-map-shell{padding:0 12px}.atlas-map{height:640px;min-height:640px;max-height:none}.atlas-map-top,.atlas-map-bottom{font-size:7px;letter-spacing:.08em}.atlas-map-top span:nth-child(2),.atlas-map-bottom span:nth-child(2){display:none}.amap-route-marker{gap:3px}.amap-route-marker b{width:20px;height:20px;font-size:8px}.amap-route-marker span{max-width:95px;white-space:normal;line-height:1.15;font-size:8px}.map-legend{left:9px;bottom:9px;padding:7px 8px;font-size:8px}.map-legend-note{display:none}.season-heading{align-items:flex-start}.season-heading h2 em{display:block;margin-top:7px;font-size:.42em}.season-mark b{font-size:46px}.season-photo{height:210px;padding:17px}.season-photo b{font-size:19px}.season-routes,.prep-grid{grid-template-columns:1fr}.season-routes .route-photo{height:180px}.packing{padding:20px 17px}.packing-grid{grid-template-columns:1fr}.packing-head{display:block}.packing-head>span{display:block;margin-top:14px}.final-note{display:block}.final-note p{margin-top:8px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){.slide{transition:none;transform:none}.slide.active{transform:none}.slide-controls{display:none}}
 
 </style>
@@ -179,54 +179,20 @@ footer{margin-top:90px;padding:22px 0 40px;border-top:1px solid var(--line);colo
 <nav class="nav"><div class="wrap"><a class="brand" href="../#contents">YXM Plan B</a><div class="navlinks"><a href="#atlas">地图</a><a href="#vision">愿景</a><a href="#spring">春</a><a href="#summer">夏</a><a href="#autumn">秋</a><a href="#winter">冬</a><a href="#essentials">行前准备</a></div><button class="navbtn" id="editToggle">编辑攻略</button><button class="navbtn" id="exportBtn" hidden>导出</button><span class="sync" id="sync"></span></div></nav>
 <main class="wrap">
 <section class="section map-section" id="atlas">
-  <div class="section-head"><div><div class="chapter-index"><span>00</span><span>THE TRAIL ATLAS · JIANGNAN</span></div><h2>一张地图，标记十五次出发。</h2><p class="intro">从苏南丘陵到浙东山地，从竹海古道到森林山脊。把想去的山径先放进地图，再挑一个周末出发。</p></div><p class="side-note">路线位置为区域级示意标注，帮助理解分布，不用于导航或判断实际起点。点击地图标记可跳转到对应路线卡片。</p></div>
+  <div class="section-head"><div><div class="chapter-index"><span>00</span><span>THE TRAIL ATLAS · JIANGNAN</span></div><h2>一张地图，标记十五次出发。</h2><p class="intro">从苏南丘陵到浙东山地，从竹海古道到森林山脊。先在真实地理底图上认识每条路线所在的山地，再进入路线详情。</p></div><p class="side-note">地图标记为路线所在区域的参考位置，并非精确徒步起点。真实 GPS 轨迹将在取得并核验 GPX 后逐条添加；当前地图不用于导航。</p></div>
   <div class="atlas-map-shell">
-    <div class="atlas-map-top"><span>FIELD MAP Nº 01</span><span>JIANGSU · ZHEJIANG · ANHUI</span><span>30°N — 32°N / 118°E — 122°E</span></div>
-    <div class="atlas-map">
-      <svg class="terrain-map" viewBox="0 0 1400 820" role="img" aria-label="江浙沪及周边山地地形风格示意地图">
-        <defs>
-          <linearGradient id="land" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8e8d9"/><stop offset=".55" stop-color="#dce3d3"/><stop offset="1" stop-color="#cbd8c8"/></linearGradient>
-          <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4e1df"/><stop offset="1" stop-color="#b8ceca"/></linearGradient>
-          <pattern id="contours" width="180" height="150" patternUnits="userSpaceOnUse"><path d="M-20 70 C20 8 88 4 135 45 S210 106 170 160 M-25 92 C18 30 82 28 123 65 S190 122 148 177 M-35 45 C12 -8 80 -14 146 26 S222 86 190 133" fill="none" stroke="#82977e" stroke-opacity=".28" stroke-width="1.4"/></pattern>
-          <pattern id="forestDots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="6" cy="8" r="2.2" fill="#6e896e" opacity=".36"/><circle cx="20" cy="19" r="1.8" fill="#6e896e" opacity=".25"/></pattern>
-        </defs>
-        <rect width="1400" height="820" fill="url(#land)"/>
-        <path d="M0 0H1400V170C1280 160 1245 210 1160 208S1000 165 900 194 710 190 620 230 420 198 330 235 130 205 0 250Z" fill="#e7e8da"/>
-        <path d="M0 0H1400V820H0Z" fill="url(#contours)"/>
-        <path d="M110 180C250 240 280 340 360 380S520 400 570 500 690 650 830 660 1050 590 1110 710 1280 760 1400 720" fill="none" stroke="#9bb7b2" stroke-width="12" opacity=".55"/>
-        <path d="M110 180C250 240 280 340 360 380S520 400 570 500 690 650 830 660 1050 590 1110 710 1280 760 1400 720" fill="none" stroke="#f4f1e7" stroke-width="3" opacity=".9"/>
-        <path d="M900 0C850 110 930 150 890 240S940 370 1020 420 1060 550 1150 610 1250 700 1400 690V820H1400V0Z" fill="url(#water)" opacity=".8"/>
-        <path d="M900 0C850 110 930 150 890 240S940 370 1020 420 1060 550 1150 610 1250 700 1400 690" fill="none" stroke="#8eaaa5" stroke-width="2" opacity=".7"/>
-        <path d="M70 360C180 300 260 330 330 390S460 450 520 420 640 350 700 390 820 470 900 450 1040 400 1130 470" fill="none" stroke="#9eaa91" stroke-width="2" stroke-dasharray="4 7" opacity=".8"/>
-        <path d="M180 620L260 560 330 580 390 510 470 540 540 470 610 500 690 420 760 450 830 390 900 430 970 360" fill="none" stroke="#6d856b" stroke-width="2" opacity=".4"/>
-        <path d="M150 720L270 650 360 680 470 590 550 620 640 560 740 590 830 520 930 540 1010 470" fill="none" stroke="#6d856b" stroke-width="2" opacity=".35"/>
-        <path d="M0 0H1400V820H0Z" fill="url(#forestDots)" opacity=".6"/>
-        <g fill="#647b62" font-family="Georgia,serif" font-style="italic" font-size="22" opacity=".65"><text x="190" y="145">Jiangsu</text><text x="650" y="760">Zhejiang</text><text x="225" y="700">Anhui</text><text x="1140" y="335">East China Sea</text></g>
-        <g fill="#6e7967" font-family="sans-serif" font-size="13" letter-spacing="4" opacity=".6"><text x="520" y="85">TAI HU</text><text x="1180" y="760">SANMEN BAY</text><text x="90" y="790">MOUNTAIN COUNTRY · FIELD NOTES</text></g>
-        <g stroke="#738b72" stroke-width="1" opacity=".3"><path d="M0 270H1400M0 540H1400M350 0V820M700 0V820M1050 0V820" stroke-dasharray="3 9"/></g>
-      </svg>
-      <div class="map-compass"><span>N</span><b>↑</b></div>
-      <a class="map-pin" style="--x:47%;--y:25%" href="#trail-zhangli"><i>01</i><span>章里古道</span></a>
-      <a class="map-pin" style="--x:57%;--y:31%" href="#trail-mogan"><i>02</i><span>莫干山蒋公古道</span></a>
-      <a class="map-pin" style="--x:39%;--y:40%" href="#trail-luyu"><i>03</i><span>陆羽古道</span></a>
-      <a class="map-pin" style="--x:67%;--y:22%" href="#trail-lingbai"><i>04</i><span>灵白线</span></a>
-      <a class="map-pin" style="--x:63%;--y:32%" href="#trail-junzhang"><i>05</i><span>军嶂古道</span></a>
-      <a class="map-pin" style="--x:72%;--y:16%" href="#trail-yushan"><i>06</i><span>虞山雄鹰线</span></a>
-      <a class="map-pin" style="--x:54%;--y:47%" href="#trail-songling"><i>07</i><span>松岭古道</span></a>
-      <a class="map-pin" style="--x:68%;--y:52%" href="#trail-shangqing"><i>08</i><span>上青古道</span></a>
-      <a class="map-pin" style="--x:78%;--y:62%" href="#trail-fuzhi"><i>09</i><span>覆卮山</span></a>
-      <a class="map-pin" style="--x:82%;--y:73%" href="#trail-qixiakeng"><i>10</i><span>栖霞坑古道</span></a>
-      <a class="map-pin" style="--x:73%;--y:81%" href="#trail-yanbang"><i>11</i><span>盐帮古道</span></a>
-      <a class="map-pin" style="--x:62%;--y:65%" href="#trail-wuyue"><i>12</i><span>吴越古道</span></a>
-      <a class="map-pin" style="--x:87%;--y:88%" href="#trail-huangnan"><i>13</i><span>黄南古道</span></a>
-      <a class="map-pin" style="--x:80%;--y:91%" href="#trail-nanhuang"><i>14</i><span>南黄古道</span></a>
-      <a class="map-pin" style="--x:28%;--y:75%" href="#trail-huihang"><i>15</i><span>徽杭古道</span></a>
-      <span class="map-region-label region-north">苏南丘陵</span><span class="map-region-label region-east">浙东山地</span><span class="map-region-label region-west">浙西森林</span>
+    <div class="atlas-map-top"><span>FIELD MAP Nº 01</span><span>JIANGSU · ZHEJIANG · ANHUI</span><span>AMAP · GEOGRAPHIC REFERENCE</span></div>
+    <div class="atlas-map" id="atlas-map">
+      <div id="amap-container" role="application" aria-label="江浙沪徒步路线地理分布地图"></div>
+      <div class="map-load-state" id="map-load-state">正在加载高德地图…</div>
+      <div class="map-legend"><span><i></i>路线区域参考点</span><span class="map-legend-note">非 GPS 轨迹 · 非导航</span></div>
     </div>
-    <div class="atlas-map-bottom"><span>15 TRAILS / 05 REGIONS</span><span>SCHEMATIC TOPOGRAPHIC MAP · NOT FOR NAVIGATION</span><span>CLICK A MARKER TO EXPLORE ↗</span></div>
+    <div class="atlas-map-bottom"><span>15 TRAILS / REGIONAL REFERENCE POINTS</span><span>GPS TRACKS WILL BE ADDED AFTER GPX VERIFICATION</span><span>SELECT A MARKER TO EXPLORE ↗</span></div>
   </div>
-  <div class="map-caption"><span>THE LANDSCAPE BETWEEN CITY AND WILDERNESS</span><span>江南山径索引 · 由北向南展开</span></div>
+  <div class="map-caption"><span>THE LANDSCAPE BETWEEN CITY AND WILDERNESS</span><span>江南山径索引 · 地理分布参考</span></div>
 </section>
+
+<section class="section</section>
 
 <section class="section vision-section" id="vision">
   <div class="chapter-index"><span>01</span><span>OUR VISION · WHY WE WALK</span></div>
@@ -291,6 +257,12 @@ footer{margin-top:90px;padding:22px 0 40px;border-top:1px solid var(--line);colo
 <label>预计耗时<input id="f_time"></label><label>难度<input id="f_level"></label>
 <label>地形标签<input id="f_terrain"></label><label>路线形式<input id="f_form"></label>
 </div><label>轨迹节点<input id="f_path"></label><label>公共交通<input id="f_transit"></label><label>住宿建议<input id="f_stay"></label><label>路线说明<textarea id="f_desc"></textarea></label><label>风险与核验提示<textarea id="f_note"></textarea></label><div class="actions"><button id="cancel">取消</button><button class="primary" id="save">保存</button></div></div></div>
+<script>
+window._AMapSecurityConfig = {
+  serviceHost: "https://yxm-amap-config.yunfan0203.workers.dev/_AMapService"
+};
+</script>
+<script src="https://webapi.amap.com/loader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (()=> {
@@ -379,6 +351,63 @@ async function load(){
  rows=data.sort((a,b)=>(a.sort||0)-(b.sort||0));$("#sync").textContent="内容同步已连接";draw();
 }
 
+
+const MAP_POINTS=[
+ {title:"章里古道",slug:"zhangli",coord:[119.45,30.55]},
+ {title:"莫干山蒋公古道",slug:"mogan",coord:[119.88,30.59]},
+ {title:"陆羽古道",slug:"luyu",coord:[119.78,31.08]},
+ {title:"灵岩山—白马涧山径（灵白线）",slug:"lingbai",coord:[120.50,31.24]},
+ {title:"军嶂古道",slug:"junzhang",coord:[120.23,31.46]},
+ {title:"虞山山脊 / 雄鹰线",slug:"yushan",coord:[120.72,31.67]},
+ {title:"松岭古道",slug:"songling",coord:[119.45,31.36]},
+ {title:"上青古道",slug:"shangqing",coord:[120.63,29.95]},
+ {title:"覆卮山",slug:"fuzhi",coord:[120.82,29.98]},
+ {title:"栖霞坑古道",slug:"qixiakeng",coord:[121.28,29.73]},
+ {title:"盐帮古道",slug:"yanbang",coord:[120.90,29.45]},
+ {title:"吴越古道",slug:"wuyue",coord:[119.16,30.12]},
+ {title:"黄南古道",slug:"huangnan",coord:[120.95,28.80]},
+ {title:"南黄古道",slug:"nanhuang",coord:[121.00,29.15]},
+ {title:"徽杭古道",slug:"huihang",coord:[118.68,30.07]}
+];
+let trailMap=null;
+async function initTrailMap(){
+ const state=$("#map-load-state");
+ try{
+  const AMap=await AMapLoader.load({key:"ac32d2e1e58f99fae60110ea63fc19aa",version:"2.0"});
+  trailMap=new AMap.Map("amap-container",{
+   zoom:7,
+   center:[120.05,30.35],
+   mapStyle:"amap://styles/whitesmoke",
+   viewMode:"2D",
+   pitch:0,
+   rotateEnable:false,
+   pitchEnable:false,
+   resizeEnable:true
+  });
+  const markers=MAP_POINTS.map((p,i)=>{
+   const content='<div class="amap-route-marker"><b>'+String(i+1).padStart(2,"0")+'</b><span>'+p.title+'</span></div>';
+   const marker=new AMap.Marker({
+    position:p.coord,
+    content,
+    offset:new AMap.Pixel(-12,-12),
+    title:p.title,
+    zIndex:100+i
+   });
+   marker.on("click",()=>{
+    const target=document.getElementById("trail-"+p.slug);
+    if(target)target.scrollIntoView({behavior:"smooth",block:"start"});
+   });
+   return marker;
+  });
+  trailMap.add(markers);
+  trailMap.setFitView(markers,false,[55,55,55,55]);
+  if(state)state.hidden=true;
+ }catch(err){
+  console.error("AMap initialization failed:",err);
+  if(state){state.hidden=false;state.textContent="地图加载失败，请检查高德 Key、域名白名单及浏览器控制台。"}
+ }
+}
+
 const intro=$("#top"),reelSlides=[...intro.querySelectorAll(".slide:not(.title-scene)")];
 let reelTimer=null,reelIndex=0;
 function stopReel(){if(reelTimer){clearTimeout(reelTimer);reelTimer=null}}
@@ -402,6 +431,7 @@ $("#save").addEventListener("click",saveRow);
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal"){$("#modal").classList.remove("open");$("#modal").setAttribute("aria-hidden","true")}});
 sb.channel("blocks-"+PAGE).on("postgres_changes",{event:"*",schema:"public",table:"pages_blocks",filter:"page=eq."+PAGE},()=>load()).subscribe();
 load();
+initTrailMap();
 })();
 </script>
 </body></html>
