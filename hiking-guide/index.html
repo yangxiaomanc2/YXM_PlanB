@@ -67,15 +67,30 @@ footer{margin-top:90px;padding:22px 0 40px;border-top:1px solid var(--line);colo
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.opening:before{transform:none}}
 
 /* Editorial chapter redesign */
-.opening.slideshow{height:100svh;min-height:650px}
-.slide{position:absolute;inset:0;z-index:-2;background-image:var(--slide-image);background-position:center;background-size:cover;opacity:0;transform:scale(1.035);transition:opacity 1.35s ease,transform 8s ease}
-.slide.active{opacity:1;transform:scale(1)}
-.opening.slideshow:before{display:none}.opening.slideshow:after{background:linear-gradient(90deg,rgba(7,18,12,.7),rgba(7,18,12,.2) 72%),linear-gradient(0deg,rgba(7,18,12,.78),transparent 70%)}
-.slide-controls{position:absolute;left:clamp(24px,5vw,76px);bottom:36px;display:flex;align-items:center;gap:15px;color:#f5f3eb}
-.slide-arrow{width:34px;height:34px;border:1px solid #ffffff70;border-radius:50%;background:transparent;color:#fff;cursor:pointer;font-size:16px}
-.slide-dots{display:flex;gap:7px}.slide-dot{width:20px;height:3px;border:0;background:#ffffff65;padding:0;cursor:pointer}.slide-dot.active{background:#fff;width:34px}
-.slide-count{font-size:9px;letter-spacing:.15em;color:#ffffffb0}.slide-count b{color:#fff}
-.hero-stats{right:clamp(24px,5vw,76px)}
+/* YXM Plan B cinematic opening */
+.opening.slideshow{height:100svh;min-height:560px;display:grid;place-items:center;text-align:center;background:#050606}
+.opening.slideshow:before{display:none}
+.opening.slideshow:after{background:radial-gradient(ellipse at center,rgba(0,0,0,.08) 0%,rgba(0,0,0,.28) 62%,rgba(0,0,0,.72) 120%),linear-gradient(180deg,rgba(0,0,0,.18),transparent 45%,rgba(0,0,0,.34))}
+.slide{position:absolute;inset:-3%;z-index:-2;background-image:var(--slide-image);background-position:center;background-size:cover;opacity:0;transform:scale(1.045);filter:saturate(.78) contrast(1.04);transition:opacity .16s linear,transform .5s ease}
+.slide.active{opacity:1;transform:scale(1.015)}
+.slide.title-scene{z-index:-2;opacity:0;transition:opacity .3s ease,transform 5s ease}
+.opening.title-mode .slide.title-scene{opacity:1;transform:scale(1.015)}
+.opening.title-mode .slide:not(.title-scene){opacity:0}
+.opening.title-mode .hero-copy{opacity:1;transform:translateY(0)}
+.opening:not(.title-mode) .hero-copy{opacity:0;transform:translateY(12px)}
+.hero-copy{position:relative;z-index:3;width:min(1000px,90vw);padding:28px 18px;transition:opacity .25s ease,transform .35s ease;text-align:center}
+.hero-copy .eyebrow{font-size:9px;letter-spacing:.28em;color:rgba(255,244,224,.76);text-transform:uppercase;margin:0 0 24px}
+.hero-copy h1{font-family:var(--serif);font-weight:400;letter-spacing:-.045em;line-height:.98;font-size:clamp(3.4rem,9vw,7.8rem);text-shadow:0 3px 32px rgba(0,0,0,.4);margin:0}
+.hero-copy h1 em{font-style:italic;font-weight:400;color:#e2d2b9}
+.hero-cn{margin-top:25px;color:rgba(255,248,236,.9);font-family:var(--serif);font-size:clamp(15px,2vw,20px);letter-spacing:.12em}
+.hero-lead{margin:16px 0 0;color:rgba(255,244,224,.62);font-size:9px;letter-spacing:.22em;text-transform:uppercase;line-height:1.8}
+.film-frame{position:absolute;inset:18px 0;z-index:4;pointer-events:none;border-top:1px solid rgba(255,255,255,.15);border-bottom:1px solid rgba(255,255,255,.15);opacity:.52}
+.film-frame:before,.film-frame:after{content:"";position:absolute;left:0;right:0;height:8px;opacity:.5;background:repeating-linear-gradient(90deg,transparent 0 17px,rgba(235,226,210,.7) 17px 27px,transparent 27px 43px)}
+.film-frame:before{top:-5px}.film-frame:after{bottom:-5px}
+.grain{position:absolute;inset:-50%;z-index:5;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E");animation:grain .22s steps(2) infinite;mix-blend-mode:soft-light}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(2%,-1%)}50%{transform:translate(-1%,2%)}75%{transform:translate(1%,1%)}100%{transform:translate(-2%,-1%)}}
+@media(max-width:620px){.opening.slideshow{min-height:100svh}.hero-copy{width:94vw;padding-inline:8px}.hero-copy h1{font-size:clamp(3.2rem,14vw,5.2rem)}.hero-copy .eyebrow{font-size:8px;letter-spacing:.2em}.hero-cn{letter-spacing:.06em}.hero-lead{font-size:8px;letter-spacing:.14em}.film-frame{inset:14px 0}}
+@media(prefers-reduced-motion:reduce){.slide,.hero-copy{transition:none!important;transform:none!important}.slide:not(.title-scene){display:none!important}.slide.title-scene{opacity:1!important}.opening .hero-copy{opacity:1!important;transform:none!important}.grain{animation:none!important}}
 .chapter-index{display:flex;align-items:center;gap:14px;color:#788571;font-size:9px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:25px}
 .chapter-index span:first-child{font:26px/1 var(--serif);color:var(--earth);letter-spacing:0}
 .vision-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:7vw;align-items:center}
@@ -142,15 +157,23 @@ footer{margin-top:90px;padding:22px 0 40px;border-top:1px solid var(--line);colo
 </style>
 </head>
 <body>
-<section class="opening slideshow" id="top" aria-label="江南山野影像序章">
-  <div class="slide active" style="--slide-image:url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2400&q=88')"></div>
+<section class="opening slideshow" id="top" aria-label="Into the Green · 江南山野影像序章">
+  <div class="slide active" style="--slide-image:url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=2400&q=88')"></div>
+  <div class="slide" style="--slide-image:url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2400&q=88')"></div>
   <div class="slide" style="--slide-image:url('https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=2400&q=88')"></div>
   <div class="slide" style="--slide-image:url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=2400&q=88')"></div>
+  <div class="slide" style="--slide-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2400&q=88')"></div>
+  <div class="slide" style="--slide-image:url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2400&q=88')"></div>
   <div class="slide" style="--slide-image:url('https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=2400&q=88')"></div>
-  <div class="topline"><a href="../#contents">YXM PLAN B</a><span>FIELD NOTES · EAST CHINA</span></div>
-  <div class="hero-copy"><p class="eyebrow">A WALK THROUGH THE WILD · JIANGNAN TRAILS</p><h1>Into the<br><em>Green.</em></h1><p class="hero-cn">循着山径，走进江南山野。</p><p class="hero-lead">从城市出发，走进竹林、溪谷与古道。四季更迭，山径常在。</p><div class="hero-actions"><a class="cta" href="#atlas">EXPLORE THE TRAILS <span>↘</span></a><span class="scroll-note">15 TRAILS · FOUR SEASONS · WEEKEND ESCAPES</span></div></div>
-  <div class="slide-controls"><button class="slide-arrow" id="slidePrev" aria-label="上一张图片">←</button><div class="slide-dots"><button class="slide-dot active" data-slide="0" aria-label="第1张图片"></button><button class="slide-dot" data-slide="1" aria-label="第2张图片"></button><button class="slide-dot" data-slide="2" aria-label="第3张图片"></button><button class="slide-dot" data-slide="3" aria-label="第4张图片"></button></div><span class="slide-count"><b id="slideCurrent">01</b> / 04</span><button class="slide-arrow" id="slideNext" aria-label="下一张图片">→</button></div>
-  <div class="hero-stats"><div><strong>15</strong><span>TRAILS</span></div><div><strong>04</strong><span>SEASONS</span></div><div><strong>2D1N</strong><span>FROM SHANGHAI</span></div></div>
+  <div class="slide" style="--slide-image:url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=2400&q=88')"></div>
+  <div class="slide title-scene" style="--slide-image:url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2400&q=90')"></div>
+  <div class="film-frame" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <h1>Into the <em>Green.</em></h1>
+    <p class="hero-cn">循着山径，走进江南山野。</p>
+    <p class="hero-lead">A WALK THROUGH THE WILD · JIANGNAN TRAILS</p>
+  </div>
 </section>
 <div class="paper">
 <nav class="nav"><div class="wrap"><a class="brand" href="../#contents">YXM Plan B</a><div class="navlinks"><a href="#atlas">地图</a><a href="#vision">愿景</a><a href="#spring">春</a><a href="#summer">夏</a><a href="#autumn">秋</a><a href="#winter">冬</a><a href="#essentials">行前准备</a></div><button class="navbtn" id="editToggle">编辑攻略</button><button class="navbtn" id="exportBtn" hidden>导出</button><span class="sync" id="sync"></span></div></nav>
@@ -356,13 +379,22 @@ async function load(){
  rows=data.sort((a,b)=>(a.sort||0)-(b.sort||0));$("#sync").textContent="内容同步已连接";draw();
 }
 
-let slideIndex=0,slideTimer=null;
-function showSlide(n){const slides=[...document.querySelectorAll(".slide")],dots=[...document.querySelectorAll(".slide-dot")];if(!slides.length)return;slideIndex=(n+slides.length)%slides.length;slides.forEach((el,i)=>el.classList.toggle("active",i===slideIndex));dots.forEach((el,i)=>el.classList.toggle("active",i===slideIndex));$("#slideCurrent").textContent=String(slideIndex+1).padStart(2,"0")}
-function startSlides(){if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;clearInterval(slideTimer);slideTimer=setInterval(()=>showSlide(slideIndex+1),6500)}
-$("#slidePrev").addEventListener("click",()=>{showSlide(slideIndex-1);startSlides()});
-$("#slideNext").addEventListener("click",()=>{showSlide(slideIndex+1);startSlides()});
-document.querySelectorAll(".slide-dot").forEach(b=>b.addEventListener("click",()=>{showSlide(Number(b.dataset.slide));startSlides()}));
-startSlides();
+const intro=$("#top"),reelSlides=[...intro.querySelectorAll(".slide:not(.title-scene)")];
+let reelTimer=null,reelIndex=0;
+function stopReel(){if(reelTimer){clearTimeout(reelTimer);reelTimer=null}}
+function showReelFrame(i){reelSlides.forEach((el,n)=>el.classList.toggle("active",n===i));intro.classList.remove("title-mode")}
+function playReel(){
+  stopReel();
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){intro.classList.add("title-mode");return}
+  reelIndex=0;showReelFrame(0);
+  function advance(){
+    if(reelIndex<7){reelIndex++;showReelFrame(reelIndex);reelTimer=setTimeout(advance,500);return}
+    intro.classList.add("title-mode");
+    reelTimer=setTimeout(playReel,5000);
+  }
+  reelTimer=setTimeout(advance,500);
+}
+playReel();
 $("#editToggle").addEventListener("click",()=>{document.body.classList.toggle("editing");const on=document.body.classList.contains("editing");$("#editToggle").textContent=on?"完成编辑":"编辑攻略";$("#exportBtn").hidden=!on;draw()});
 $("#exportBtn").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(rows,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=PAGE+"-routes.json";a.click();URL.revokeObjectURL(a.href)});
 $("#cancel").addEventListener("click",()=>{$("#modal").classList.remove("open");$("#modal").setAttribute("aria-hidden","true")});
