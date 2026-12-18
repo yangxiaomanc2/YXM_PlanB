@@ -65,68 +65,199 @@ footer{margin-top:90px;padding:22px 0 40px;border-top:1px solid var(--line);colo
 @media(max-width:900px){.routes{grid-template-columns:repeat(2,minmax(0,1fr))}.atlas{grid-template-columns:1fr}.atlas-visual{min-height:330px}.weekend-grid{grid-template-columns:1fr 1fr}.gear{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.wrap{width:calc(100% - 36px)}.opening{min-height:100svh;height:100svh}.topline{top:22px}.hero-copy{width:calc(100% - 36px);padding-bottom:130px}.hero-copy h1{font-size:clamp(57px,16vw,88px)}.hero-stats{left:18px;right:18px;bottom:28px;justify-content:flex-start;gap:18px}.hero-stats strong{font-size:21px}.nav .wrap{min-height:54px;gap:12px}.navlinks{gap:12px;font-size:10px}.navlinks a:nth-child(2){display:none}.navbtn{font-size:10px;padding:5px 9px}.section{padding-top:62px}.section-head{display:block}.section-head .side-note{margin-top:14px}.routes{grid-template-columns:1fr}.route-photo{height:190px}.weekend-grid,.transport{grid-template-columns:1fr}.gear{grid-template-columns:repeat(2,1fr)}.atlas-visual{min-height:300px}.atlas-pins{inset:62px 8px 20px;gap:4px}.pin{font-size:9px;padding:5px 7px}.form-grid{grid-template-columns:1fr}.hero-lead{font-size:12px}.scroll-note{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.opening:before{transform:none}}
+
+/* Editorial chapter redesign */
+.opening.slideshow{height:100svh;min-height:650px}
+.slide{position:absolute;inset:0;z-index:-2;background-image:var(--slide-image);background-position:center;background-size:cover;opacity:0;transform:scale(1.035);transition:opacity 1.35s ease,transform 8s ease}
+.slide.active{opacity:1;transform:scale(1)}
+.opening.slideshow:before{display:none}.opening.slideshow:after{background:linear-gradient(90deg,rgba(7,18,12,.7),rgba(7,18,12,.2) 72%),linear-gradient(0deg,rgba(7,18,12,.78),transparent 70%)}
+.slide-controls{position:absolute;left:clamp(24px,5vw,76px);bottom:36px;display:flex;align-items:center;gap:15px;color:#f5f3eb}
+.slide-arrow{width:34px;height:34px;border:1px solid #ffffff70;border-radius:50%;background:transparent;color:#fff;cursor:pointer;font-size:16px}
+.slide-dots{display:flex;gap:7px}.slide-dot{width:20px;height:3px;border:0;background:#ffffff65;padding:0;cursor:pointer}.slide-dot.active{background:#fff;width:34px}
+.slide-count{font-size:9px;letter-spacing:.15em;color:#ffffffb0}.slide-count b{color:#fff}
+.hero-stats{right:clamp(24px,5vw,76px)}
+.chapter-index{display:flex;align-items:center;gap:14px;color:#788571;font-size:9px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:25px}
+.chapter-index span:first-child{font:26px/1 var(--serif);color:var(--earth);letter-spacing:0}
+.vision-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:7vw;align-items:center}
+.vision-copy h2{font-size:clamp(36px,4.7vw,58px);line-height:1.25}
+.vision-copy h2 em{font-style:normal;color:#788a70}
+.vision-note{max-width:520px;color:#77796f;font-size:12px;line-height:2;margin:22px 0}
+.text-link{display:inline-block;color:#60775c;border-bottom:1px solid #aab7a2;padding-bottom:5px;font-size:11px;letter-spacing:.08em;margin-top:8px}
+.vision-gallery{display:grid;grid-template-columns:1.1fr .9fr;grid-template-rows:190px 190px;gap:12px}
+.vision-gallery img{width:100%;height:100%;object-fit:cover;border-radius:13px}
+.vision-gallery img:first-child{grid-row:span 2}
+.map-section{padding-top:75px}
+.atlas-map-shell{width:100vw;margin-left:calc(50% - 50vw);padding:0 clamp(18px,3.5vw,58px)}
+.atlas-map-top,.atlas-map-bottom{display:flex;justify-content:space-between;gap:12px;padding:13px 4px;color:#7c8376;font-size:9px;letter-spacing:.16em}
+.atlas-map{height:75vh;min-height:560px;max-height:900px;position:relative;overflow:hidden;background:#dfe5d9;border:1px solid #cbd4c7}
+.terrain-map{width:100%;height:100%;display:block}
+.map-compass{position:absolute;right:28px;top:24px;display:flex;flex-direction:column;align-items:center;color:#4d634c;font:11px var(--serif);gap:2px}.map-compass b{font-size:22px;font-weight:400}
+.map-pin{position:absolute;left:var(--x);top:var(--y);display:flex;align-items:center;gap:6px;transform:translate(-50%,-50%);z-index:3;white-space:nowrap;color:#344a37;font-size:10px;text-shadow:0 1px 0 #f4f2e8;transition:transform .2s}
+.map-pin i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#344d39;color:#f4f1e8;border:2px solid #e9ebdc;box-shadow:0 2px 8px #344d3933;font:10px var(--sans);font-style:normal}
+.map-pin span{background:#f6f4e9dc;padding:3px 7px;border:1px solid #b9c4b3;border-radius:4px;backdrop-filter:blur(4px)}
+.map-pin:hover{z-index:8;transform:translate(-50%,-50%) scale(1.08)}
+.map-pin:hover i{background:#a87856}
+.map-region-label{position:absolute;color:#71836b;font:italic 18px var(--serif);letter-spacing:.08em;opacity:.8;pointer-events:none}
+.region-north{left:37%;top:10%}.region-east{right:5%;top:56%}.region-west{left:42%;bottom:12%}
+.map-caption{display:flex;justify-content:space-between;padding:13px 0 0;color:#8a8b80;font-size:9px;letter-spacing:.12em}
+.season-section{padding-top:clamp(76px,9vw,118px)}
+.season-heading{display:flex;justify-content:space-between;align-items:center;gap:25px;margin-bottom:30px}
+.season-heading h2{font-size:clamp(34px,5vw,58px)}.season-heading h2 em{font-size:.48em;font-style:normal;color:#87917f;letter-spacing:0;white-space:nowrap}
+.season-mark{font-size:9px;letter-spacing:.2em;color:#7d8875;text-align:right;line-height:1.7}.season-mark b{font:64px/.95 var(--serif);font-weight:400;color:#c0c8b7}
+.season-photo{height:clamp(210px,30vw,340px);border-radius:16px;background-position:center;background-size:cover;position:relative;overflow:hidden;margin:0 0 25px;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;color:#fff}
+.season-photo:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#101d13b8,transparent 70%)}
+.season-photo span,.season-photo b{position:relative;z-index:1}.season-photo span{font-size:9px;letter-spacing:.2em;opacity:.8}.season-photo b{font:24px var(--serif);font-weight:400;margin-top:6px}
+.spring-photo{background-image:url("https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1800&q=85")}
+.summer-photo{background-image:url("https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1800&q=85")}
+.autumn-photo{background-image:url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=85")}
+.winter-photo{background-image:url("https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1800&q=85")}
+.season-routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.season-routes .route-photo{height:190px}
+.season-routes .route-desc{min-height:0}
+.season-routes .route{scroll-margin-top:90px}
+.essentials-section{padding-bottom:20px}
+.prep-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:30px}
+.prep-card{padding:23px 24px;border:1px solid var(--line);border-radius:15px;background:#fff;min-height:220px}
+.prep-no{font-size:9px;letter-spacing:.18em;color:#829078}
+.prep-card h3{font:23px/1.3 var(--serif);font-weight:400;margin:13px 0 8px}
+.prep-card p{font-size:12px;color:#6c7067;line-height:1.9;margin:0 0 15px}
+.prep-card a{display:inline-block;margin:5px 13px 0 0;color:#7c684e;font-size:10px;border-bottom:1px solid #d6c8b5;padding-bottom:2px}
+.prep-tag{font-size:9px;letter-spacing:.12em;color:#788b70}
+.packing{margin-top:38px;padding:28px;background:#eef0e8;border-radius:17px}
+.packing-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;margin-bottom:20px}
+.packing-head h3{font:30px var(--serif);font-weight:400;margin:8px 0}
+.packing-head p{font-size:12px;color:#72776c;margin:0}.packing-head>span{font-size:9px;letter-spacing:.17em;color:#81897a}
+.packing-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 28px}
+.packing-grid label{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid #d8ddd1;cursor:pointer}
+.packing-grid input{accent-color:#536d51;margin-top:4px;width:15px;height:15px;flex:none}
+.packing-grid b{display:block;font:16px var(--serif);font-weight:400;color:#354638}
+.packing-grid small{display:block;color:#777d70;font-size:10px;margin-top:3px;line-height:1.6}
+.packing-grid input:checked+span b{text-decoration:line-through;color:#90978b}
+.final-note{margin-top:26px;padding:22px 0;border-top:1px solid var(--line);display:flex;gap:30px;align-items:baseline}
+.final-note span{font-size:9px;letter-spacing:.2em;color:#7b8a72;white-space:nowrap}.final-note p{font:18px var(--serif);color:#566451;margin:0}
+@media(max-width:900px){.vision-layout{grid-template-columns:1fr;gap:28px}.vision-gallery{grid-template-rows:160px 160px}.season-routes{grid-template-columns:repeat(2,minmax(0,1fr))}.map-pin{font-size:9px}.map-pin span{padding:2px 4px}.atlas-map{height:68vh;min-height:520px}}
+@media(max-width:620px){.opening.slideshow{min-height:100svh;height:100svh}.slide-controls{bottom:112px;left:18px}.hero-stats{left:18px;right:18px;bottom:28px}.hero-copy{padding-bottom:170px}.navlinks{gap:10px;overflow-x:auto;max-width:68vw}.navlinks a{white-space:nowrap}.navlinks a:nth-child(n+5){display:none}.chapter-index{margin-bottom:18px}.vision-gallery{grid-template-rows:130px 130px;gap:8px}.map-section{padding-top:58px}.atlas-map-shell{padding:0 12px}.atlas-map{height:640px;min-height:640px;max-height:none}.atlas-map-top,.atlas-map-bottom{font-size:7px;letter-spacing:.08em}.atlas-map-top span:nth-child(2),.atlas-map-bottom span:nth-child(2){display:none}.map-pin{font-size:8px;gap:3px}.map-pin i{width:20px;height:20px;font-size:8px}.map-pin span{max-width:104px;white-space:normal;line-height:1.15}.map-region-label{font-size:13px}.season-heading{align-items:flex-start}.season-heading h2 em{display:block;margin-top:7px;font-size:.42em}.season-mark b{font-size:46px}.season-photo{height:210px;padding:17px}.season-photo b{font-size:19px}.season-routes,.prep-grid{grid-template-columns:1fr}.season-routes .route-photo{height:180px}.packing{padding:20px 17px}.packing-grid{grid-template-columns:1fr}.packing-head{display:block}.packing-head>span{display:block;margin-top:14px}.final-note{display:block}.final-note p{margin-top:8px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){.slide{transition:none;transform:none}.slide.active{transform:none}.slide-controls{display:none}}
+
 </style>
 </head>
 <body>
-<section class="opening" id="top">
+<section class="opening slideshow" id="top" aria-label="江南山野影像序章">
+  <div class="slide active" style="--slide-image:url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2400&q=88')"></div>
+  <div class="slide" style="--slide-image:url('https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=2400&q=88')"></div>
+  <div class="slide" style="--slide-image:url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=2400&q=88')"></div>
+  <div class="slide" style="--slide-image:url('https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=2400&q=88')"></div>
   <div class="topline"><a href="../#contents">YXM PLAN B</a><span>FIELD NOTES · EAST CHINA</span></div>
-  <div class="hero-copy">
-    <p class="eyebrow">A WALK THROUGH THE WILD · JIANGNAN TRAILS</p>
-    <h1>Into the<br><em>Green.</em></h1>
-    <p class="hero-cn">循着山径，走进江南山野。</p>
-    <p class="hero-lead">从上海出发，沿着竹林、杉木、溪谷与古道，寻找周末值得奔赴的山野。这里收录 15 条江浙沪及周边徒步路线，优先自然环境与公共交通可达性。</p>
-    <div class="hero-actions"><a class="cta" href="#atlas">EXPLORE THE TRAILS <span>↘</span></a><span class="scroll-note">15 ROUTES · 8–15 KM · WEEKEND ESCAPES</span></div>
-  </div>
-  <div class="hero-stats"><div><strong>15</strong><span>TRAILS</span></div><div><strong>8–15</strong><span>KILOMETRES</span></div><div><strong>2D1N</strong><span>FROM SHANGHAI</span></div></div>
+  <div class="hero-copy"><p class="eyebrow">A WALK THROUGH THE WILD · JIANGNAN TRAILS</p><h1>Into the<br><em>Green.</em></h1><p class="hero-cn">循着山径，走进江南山野。</p><p class="hero-lead">从城市出发，走进竹林、溪谷与古道。四季更迭，山径常在。</p><div class="hero-actions"><a class="cta" href="#atlas">EXPLORE THE TRAILS <span>↘</span></a><span class="scroll-note">15 TRAILS · FOUR SEASONS · WEEKEND ESCAPES</span></div></div>
+  <div class="slide-controls"><button class="slide-arrow" id="slidePrev" aria-label="上一张图片">←</button><div class="slide-dots"><button class="slide-dot active" data-slide="0" aria-label="第1张图片"></button><button class="slide-dot" data-slide="1" aria-label="第2张图片"></button><button class="slide-dot" data-slide="2" aria-label="第3张图片"></button><button class="slide-dot" data-slide="3" aria-label="第4张图片"></button></div><span class="slide-count"><b id="slideCurrent">01</b> / 04</span><button class="slide-arrow" id="slideNext" aria-label="下一张图片">→</button></div>
+  <div class="hero-stats"><div><strong>15</strong><span>TRAILS</span></div><div><strong>04</strong><span>SEASONS</span></div><div><strong>2D1N</strong><span>FROM SHANGHAI</span></div></div>
 </section>
 <div class="paper">
-<nav class="nav"><div class="wrap"><a class="brand" href="../#contents">YXM Plan B</a><div class="navlinks"><a href="#atlas">路线地图</a><a href="#routes">15 条路线</a><a href="#weekends">周末计划</a><a href="#fieldnotes">出行笔记</a></div><button class="navbtn" id="editToggle">编辑攻略</button><button class="navbtn" id="exportBtn" hidden>导出</button><span class="sync" id="sync"></span></div></nav>
+<nav class="nav"><div class="wrap"><a class="brand" href="../#contents">YXM Plan B</a><div class="navlinks"><a href="#atlas">地图</a><a href="#vision">愿景</a><a href="#spring">春</a><a href="#summer">夏</a><a href="#autumn">秋</a><a href="#winter">冬</a><a href="#essentials">行前准备</a></div><button class="navbtn" id="editToggle">编辑攻略</button><button class="navbtn" id="exportBtn" hidden>导出</button><span class="sync" id="sync"></span></div></nav>
 <main class="wrap">
-<section class="section" id="atlas">
-  <div class="section-head"><div><p class="kicker">01 · Trail atlas</p><h2>山径散落在江南的绿色褶皱里。</h2><p class="intro">从浙东四明山的溪谷古道，到浙北竹海，再到苏南丘陵的山脊林道。先按区域认识路线，再根据交通和体能挑选周末目的地。</p></div><p class="side-note">地图为区域示意，不是导航地图。路线起点与接驳点请以最新轨迹、当地公告和交通运营信息为准。</p></div>
-  <div class="atlas">
-    <div class="atlas-visual"><span class="atlas-label">EAST CHINA · TRAIL AREAS</span><div class="atlas-pins"><span class="pin">安吉 · 章里</span><span class="pin">德清 · 莫干山</span><span class="pin">长兴 · 顾渚</span><span class="pin">绍兴 · 上青</span><span class="pin">宁波 · 栖霞坑</span><span class="pin">新昌 · 盐帮</span><span class="pin">临安 · 吴越</span><span class="pin">苏州 · 灵白线</span><span class="pin">无锡 · 军嶂</span><span class="pin">常熟 · 虞山</span><span class="pin">溧阳 · 松岭</span><span class="pin">上虞 · 覆卮山</span><span class="pin">绩溪 · 徽杭</span><span class="pin">长兴 · 陆羽</span><span class="pin">临海 · 黄南</span><span class="pin">天台 · 南黄</span></div></div>
-    <div class="atlas-legend">
-      <div class="legend-row"><span class="legend-no">01</span><div><strong>浙北竹海</strong><small>安吉 · 德清 · 长兴　竹林与古道密度高</small></div></div>
-      <div class="legend-row"><span class="legend-no">02</span><div><strong>浙东古道</strong><small>宁波 · 绍兴 · 新昌　溪谷、石阶与古村</small></div></div>
-      <div class="legend-row"><span class="legend-no">03</span><div><strong>浙西森林</strong><small>临安 · 天目山　森林纵深与山地爬升</small></div></div>
-      <div class="legend-row"><span class="legend-no">04</span><div><strong>苏南丘陵</strong><small>苏州 · 无锡 · 常熟 · 溧阳　山脊和林道</small></div></div>
-      <div class="legend-row"><span class="legend-no">05</span><div><strong>浙皖山地</strong><small>绩溪 · 临安　适合安排完整周末穿越</small></div></div>
+<section class="section vision-section" id="vision">
+  <div class="chapter-index"><span>01</span><span>OUR VISION · WHY WE WALK</span></div>
+  <div class="vision-layout">
+    <div class="vision-copy"><p class="kicker">A slower way to see the world</p><h2>不是征服一座山，<br><em>而是重新找回与自然的距离。</em></h2>
+      <p class="intro">我们想把周末还给山野。从上海出发，不必远行，也能沿着古道穿过竹林，在溪谷边停下来，听风经过树梢。</p>
+      <p class="vision-note">这份指南收录江浙沪及周边 15 条山径。我们更在意森林的纵深、古道的质地、路线的完整性，以及一次周末出行能否真正落地。</p>
+      <a class="text-link" href="#spring">从四季开始探索 ↘</a>
+    </div>
+    <div class="vision-gallery"><img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1200&q=85" alt="阳光穿过森林"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=85" alt="林间小径"><img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1000&q=85" alt="森林树冠"></div>
+  </div>
+</section>
+
+<section class="section map-section" id="atlas">
+  <div class="section-head"><div><div class="chapter-index"><span>00</span><span>THE TRAIL ATLAS · JIANGNAN</span></div><h2>一张地图，标记十五次出发。</h2><p class="intro">从苏南丘陵到浙东山地，从竹海古道到森林山脊。把想去的山径先放进地图，再挑一个周末出发。</p></div><p class="side-note">路线位置为区域级示意标注，帮助理解分布，不用于导航或判断实际起点。点击地图标记可跳转到对应路线卡片。</p></div>
+  <div class="atlas-map-shell">
+    <div class="atlas-map-top"><span>FIELD MAP Nº 01</span><span>JIANGSU · ZHEJIANG · ANHUI</span><span>30°N — 32°N / 118°E — 122°E</span></div>
+    <div class="atlas-map">
+      <svg class="terrain-map" viewBox="0 0 1400 820" role="img" aria-label="江浙沪及周边山地地形风格示意地图">
+        <defs>
+          <linearGradient id="land" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8e8d9"/><stop offset=".55" stop-color="#dce3d3"/><stop offset="1" stop-color="#cbd8c8"/></linearGradient>
+          <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4e1df"/><stop offset="1" stop-color="#b8ceca"/></linearGradient>
+          <pattern id="contours" width="180" height="150" patternUnits="userSpaceOnUse"><path d="M-20 70 C20 8 88 4 135 45 S210 106 170 160 M-25 92 C18 30 82 28 123 65 S190 122 148 177 M-35 45 C12 -8 80 -14 146 26 S222 86 190 133" fill="none" stroke="#82977e" stroke-opacity=".28" stroke-width="1.4"/></pattern>
+          <pattern id="forestDots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="6" cy="8" r="2.2" fill="#6e896e" opacity=".36"/><circle cx="20" cy="19" r="1.8" fill="#6e896e" opacity=".25"/></pattern>
+        </defs>
+        <rect width="1400" height="820" fill="url(#land)"/>
+        <path d="M0 0H1400V170C1280 160 1245 210 1160 208S1000 165 900 194 710 190 620 230 420 198 330 235 130 205 0 250Z" fill="#e7e8da"/>
+        <path d="M0 0H1400V820H0Z" fill="url(#contours)"/>
+        <path d="M110 180C250 240 280 340 360 380S520 400 570 500 690 650 830 660 1050 590 1110 710 1280 760 1400 720" fill="none" stroke="#9bb7b2" stroke-width="12" opacity=".55"/>
+        <path d="M110 180C250 240 280 340 360 380S520 400 570 500 690 650 830 660 1050 590 1110 710 1280 760 1400 720" fill="none" stroke="#f4f1e7" stroke-width="3" opacity=".9"/>
+        <path d="M900 0C850 110 930 150 890 240S940 370 1020 420 1060 550 1150 610 1250 700 1400 690V820H1400V0Z" fill="url(#water)" opacity=".8"/>
+        <path d="M900 0C850 110 930 150 890 240S940 370 1020 420 1060 550 1150 610 1250 700 1400 690" fill="none" stroke="#8eaaa5" stroke-width="2" opacity=".7"/>
+        <path d="M70 360C180 300 260 330 330 390S460 450 520 420 640 350 700 390 820 470 900 450 1040 400 1130 470" fill="none" stroke="#9eaa91" stroke-width="2" stroke-dasharray="4 7" opacity=".8"/>
+        <path d="M180 620L260 560 330 580 390 510 470 540 540 470 610 500 690 420 760 450 830 390 900 430 970 360" fill="none" stroke="#6d856b" stroke-width="2" opacity=".4"/>
+        <path d="M150 720L270 650 360 680 470 590 550 620 640 560 740 590 830 520 930 540 1010 470" fill="none" stroke="#6d856b" stroke-width="2" opacity=".35"/>
+        <path d="M0 0H1400V820H0Z" fill="url(#forestDots)" opacity=".6"/>
+        <g fill="#647b62" font-family="Georgia,serif" font-style="italic" font-size="22" opacity=".65"><text x="190" y="145">Jiangsu</text><text x="650" y="760">Zhejiang</text><text x="225" y="700">Anhui</text><text x="1140" y="335">East China Sea</text></g>
+        <g fill="#6e7967" font-family="sans-serif" font-size="13" letter-spacing="4" opacity=".6"><text x="520" y="85">TAI HU</text><text x="1180" y="760">SANMEN BAY</text><text x="90" y="790">MOUNTAIN COUNTRY · FIELD NOTES</text></g>
+        <g stroke="#738b72" stroke-width="1" opacity=".3"><path d="M0 270H1400M0 540H1400M350 0V820M700 0V820M1050 0V820" stroke-dasharray="3 9"/></g>
+      </svg>
+      <div class="map-compass"><span>N</span><b>↑</b></div>
+      <a class="map-pin" style="--x:47%;--y:25%" href="#trail-zhangli"><i>01</i><span>章里古道</span></a>
+      <a class="map-pin" style="--x:57%;--y:31%" href="#trail-mogan"><i>02</i><span>莫干山蒋公古道</span></a>
+      <a class="map-pin" style="--x:39%;--y:40%" href="#trail-luyu"><i>03</i><span>陆羽古道</span></a>
+      <a class="map-pin" style="--x:67%;--y:22%" href="#trail-lingbai"><i>04</i><span>灵白线</span></a>
+      <a class="map-pin" style="--x:63%;--y:32%" href="#trail-junzhang"><i>05</i><span>军嶂古道</span></a>
+      <a class="map-pin" style="--x:72%;--y:16%" href="#trail-yushan"><i>06</i><span>虞山雄鹰线</span></a>
+      <a class="map-pin" style="--x:54%;--y:47%" href="#trail-songling"><i>07</i><span>松岭古道</span></a>
+      <a class="map-pin" style="--x:68%;--y:52%" href="#trail-shangqing"><i>08</i><span>上青古道</span></a>
+      <a class="map-pin" style="--x:78%;--y:62%" href="#trail-fuzhi"><i>09</i><span>覆卮山</span></a>
+      <a class="map-pin" style="--x:82%;--y:73%" href="#trail-qixiakeng"><i>10</i><span>栖霞坑古道</span></a>
+      <a class="map-pin" style="--x:73%;--y:81%" href="#trail-yanbang"><i>11</i><span>盐帮古道</span></a>
+      <a class="map-pin" style="--x:62%;--y:65%" href="#trail-wuyue"><i>12</i><span>吴越古道</span></a>
+      <a class="map-pin" style="--x:87%;--y:88%" href="#trail-huangnan"><i>13</i><span>黄南古道</span></a>
+      <a class="map-pin" style="--x:80%;--y:91%" href="#trail-nanhuang"><i>14</i><span>南黄古道</span></a>
+      <a class="map-pin" style="--x:28%;--y:75%" href="#trail-huihang"><i>15</i><span>徽杭古道</span></a>
+      <span class="map-region-label region-north">苏南丘陵</span><span class="map-region-label region-east">浙东山地</span><span class="map-region-label region-west">浙西森林</span>
+    </div>
+    <div class="atlas-map-bottom"><span>15 TRAILS / 05 REGIONS</span><span>SCHEMATIC TOPOGRAPHIC MAP · NOT FOR NAVIGATION</span><span>CLICK A MARKER TO EXPLORE ↗</span></div>
+  </div>
+  <div class="map-caption"><span>THE LANDSCAPE BETWEEN CITY AND WILDERNESS</span><span>江南山径索引 · 由北向南展开</span></div>
+</section>
+
+<section class="section season-section" id="spring" data-season="spring">
+  <div class="season-heading spring-heading"><div><p class="kicker">02 · Spring awakening</p><h2>春日寻径 <em>— Follow the first green.</em></h2><p class="intro">春天的山林从浅绿开始。茶园、梯田和古道边的新叶，让每一步都变得轻盈。</p></div><div class="season-mark">SPRING<br><b>春</b></div></div>
+  <div class="season-photo spring-photo"><span>01 / THE SEASON OF BEGINNINGS</span><b>嫩芽、石阶与渐渐苏醒的山野</b></div><div class="season-routes" id="routes-spring"></div>
+</section>
+<section class="section season-section" id="summer" data-season="summer">
+  <div class="season-heading summer-heading"><div><p class="kicker">03 · Summer in the woods</p><h2>夏入深林 <em>— Find shade, follow water.</em></h2><p class="intro">沿溪谷走进竹海和高山森林。盛夏优先选择林荫充足、补水点明确、能够尽早下撤的路线。</p></div><div class="season-mark">SUMMER<br><b>夏</b></div></div>
+  <div class="season-photo summer-photo"><span>02 / DEEP GREEN ESCAPES</span><b>把盛夏交给溪流与森林</b></div><div class="season-routes" id="routes-summer"></div>
+</section>
+<section class="section season-section" id="autumn" data-season="autumn">
+  <div class="season-heading autumn-heading"><div><p class="kicker">04 · Autumn trails</p><h2>秋山行记 <em>— Walk into the golden light.</em></h2><p class="intro">天气转凉，山脊视野重新打开。竹林、杉林与湖岸的颜色渐渐沉静，是走长线和古道穿越的好时节。</p></div><div class="season-mark">AUTUMN<br><b>秋</b></div></div>
+  <div class="season-photo autumn-photo"><span>03 / THE CLEAR-AIR SEASON</span><b>山色渐深，远处层林尽染</b></div><div class="season-routes" id="routes-autumn"></div>
+</section>
+<section class="section season-section" id="winter" data-season="winter">
+  <div class="season-heading winter-heading"><div><p class="kicker">05 · Winter solitude</p><h2>冬日山野 <em>— Quiet paths, clear horizons.</em></h2><p class="intro">冬日徒步更看重天气窗口、路面状态和下撤条件。选择低温但无冰雪风险的晴朗日子，避免涉水与高海拔结冰路段。</p></div><div class="season-mark">WINTER<br><b>冬</b></div></div>
+  <div class="season-photo winter-photo"><span>04 / THE QUIET SEASON</span><b>在清冷的空气里，听见山的轮廓</b></div><div class="season-routes" id="routes-winter"></div>
+</section>
+
+<section class="section essentials-section" id="essentials">
+  <div class="chapter-index"><span>06</span><span>TRAIL ESSENTIALS · BEFORE YOU GO</span></div>
+  <h2>准备充分，才能把注意力留给风景。</h2>
+  <p class="intro">一次舒服的徒步，不只发生在山里。提前确认天气、路线、交通和装备，给意外留出余量。</p>
+  <div class="prep-grid">
+    <article class="prep-card prep-weather"><span class="prep-no">01 / WEATHER</span><h3>先看天气，再选路线。</h3><p>查看出发地、山地目的地和返程时段的逐小时预报。留意降雨概率、雷电、大风、体感温度与日落时间；山区天气变化快，出发前一晚和当天早晨各复核一次。</p><a href="https://www.nmc.cn/" target="_blank" rel="noopener">中国天气网 / 中央气象台 ↗</a></article>
+    <article class="prep-card prep-route"><span class="prep-no">02 / ROUTE & MAP</span><h3>下载离线地图与轨迹。</h3><p>提前下载 GPX / KML 轨迹和离线地图。核对起终点、岔路、爬升、补水点、下撤点和近期轨迹评论；不要只依赖单一手机信号或网络地图。</p><a href="https://www.2bulu.com/" target="_blank" rel="noopener">两步路户外助手 ↗</a><a href="https://www.foooooot.com/" target="_blank" rel="noopener">六只脚 ↗</a><a href="https://www.amap.com/" target="_blank" rel="noopener">高德地图 ↗</a></article>
+    <article class="prep-card prep-transit"><span class="prep-no">03 / TRANSPORT</span><h3>把最后一公里安排好。</h3><p>先锁定返程车次，再规划徒步结束时间。确认当地公交周末班次、末班车、起终点接驳和住宿接送；穿越路线要明确终点接回方式。</p><a href="https://www.12306.cn/" target="_blank" rel="noopener">中国铁路 12306 ↗</a></article>
+    <article class="prep-card prep-safety"><span class="prep-no">04 / SAFETY</span><h3>给山路留一条退路。</h3><p>把路线和预计返程时间告知同行者。设置折返点和最晚下撤时间；遇雷雨、强风、溪水暴涨、结冰或步道封闭时及时取消，不为完成路线冒险。</p><span class="prep-tag">TURN BACK BEFORE IT GETS LATE</span></article>
+  </div>
+  <div class="packing">
+    <div class="packing-head"><div><p class="kicker">The packing list</p><h3>背包里的必要之物。</h3><p>按天气和路线调整重量；以下为一日山地徒步的基础清单。</p></div><span>DAY HIKE / CHECKLIST</span></div>
+    <div class="packing-grid">
+      <label><input type="checkbox"><span><b>抓地徒步鞋</b><small>鞋底磨损、湿地防滑能力先检查</small></span></label>
+      <label><input type="checkbox"><span><b>速干衣与防风层</b><small>按季节增加保暖层、雨衣或手套</small></span></label>
+      <label><input type="checkbox"><span><b>饮水与能量补给</b><small>按路线长度和天气准备，沿途补给不作保证</small></span></label>
+      <label><input type="checkbox"><span><b>手机与充电宝</b><small>离线地图、满电出发，低温注意电量</small></span></label>
+      <label><input type="checkbox"><span><b>头灯与急救包</b><small>即使计划白天结束，也为延误留余量</small></span></label>
+      <label><input type="checkbox"><span><b>登山杖与护膝</b><small>长下坡、湿滑石阶按需使用</small></span></label>
+      <label><input type="checkbox"><span><b>身份证与现金</b><small>偏远村落支付和交通备用</small></span></label>
+      <label><input type="checkbox"><span><b>垃圾袋与纸巾</b><small>所有垃圾带下山，不采摘、不留痕</small></span></label>
     </div>
   </div>
-</section>
-<section class="section" id="routes">
-  <div class="section-head"><div><p class="kicker">02 · The routes</p><h2>十五条山径，十五种走进自然的方式。</h2><p class="intro">优先选择 8–15 公里、适合有一定运动基础者的一日徒步。展开路线卡片，可查看轨迹节点、公共交通思路与住宿建议。</p></div><p class="side-note">距离、爬升和耗时均为规划参考区间，不是统一实测值。古道常有不同版本，务必按所选 GPX 核对。</p></div>
-  <div class="filters" id="filters"><button class="filter active" data-region="all">全部路线 · 15</button><button class="filter" data-region="浙江北部">浙江北部</button><button class="filter" data-region="浙江东部">浙江东部</button><button class="filter" data-region="浙江西部">浙江西部</button><button class="filter" data-region="江苏">江苏</button><button class="filter" data-region="浙皖周边">浙皖周边</button><span class="route-count" id="routeCount">15 条路线</span></div>
-  <div class="routes" id="routeGrid"></div>
-  <div class="notice">路线核验原则：本页不伪造 GPS 编号或 GPX 下载地址。出发前请在两步路 / 六只脚按路线全名搜索近期轨迹，优先选择近 12 个月有完整记录、起终点与本页一致的轨迹；若路线涉及保护区、景区或临时封闭路段，以管理方公告为准。</div>
-</section>
-<section class="section" id="weekends">
-  <p class="kicker">03 · Weekend escapes</p><h2>把两天一夜，留给一段山路。</h2>
-  <p class="intro">公共交通出行的关键不是只查到达城市，而是提前解决“车站—徒步起点—住宿—返程”最后一公里。以下是更适合周末执行的三种组合。</p>
-  <div class="weekend-grid">
-    <article class="weekend"><span class="letter">A</span><h3>溪谷与古道 · 宁波奉化</h3><p>以栖霞坑古道为主线，住溪口或奉化。适合想把古道、竹林、溪谷一次走完整的人。</p><div class="days">周六：上海虹桥 → 宁波 / 奉化，转车至溪口，入住并确认次日接驳。\n周日：栖霞坑古道徒步，预留 5–7 小时；结束后回宁波乘高铁。</div></article>
-    <article class="weekend"><span class="letter">B</span><h3>竹海与山村 · 安吉 / 德清</h3><p>章里古道偏自然探索，莫干山古道交通和住宿配套相对成熟。可按开放情况二选一。</p><div class="days">周六：上海 → 安吉站或德清站，入住孝丰 / 庾村。\n周日：选择一条已确认开放的古道，徒步后返回车站。公交班次不足时提前预约接驳。</div></article>
-    <article class="weekend"><span class="letter">C</span><h3>山脊与森林 · 无锡 / 苏州</h3><p>军嶂古道与灵白线适合希望减少长途交通、仍想获得连续山路体验的人。</p><div class="days">周六：上海 → 无锡 / 苏州，入住市区。\n周日：清早公交或网约车到起点，徒步 4–6 小时，预留返程和晚间高铁时间。</div></article>
-  </div>
-</section>
-<section class="section" id="fieldnotes">
-  <p class="kicker">04 · Field notes</p><h2>走进山里之前，先把细节准备好。</h2>
-  <p class="intro">江南古道看起来温和，雨后青石、竹根和落叶却很容易打滑。公共交通徒步尤其要把末班车和接驳安排放在行程表里。</p>
-  <div class="transport">
-    <article><h3>从上海出发</h3><p>优先查询上海虹桥 / 上海站至宁波、绍兴北、湖州、德清、安吉、无锡、苏州、绩溪北等车站的铁路班次。先确定回程车次，再倒推徒步结束时间。</p></article>
-    <article><h3>最后一公里</h3><p>古道入口常不在高铁站或公交枢纽旁。出发前联系民宿确认接送、当地公交是否周末运行、末班车时间和手机信号；不要把“地图上有公交”当作当天一定有车。</p></article>
-    <article><h3>轨迹与导航</h3><p>在两步路、六只脚搜索路线全名，下载离线轨迹与地图；核对起终点、爬升、最近活动记录和评论。手机开启省电模式但保留定位，最好携带充电宝。</p></article>
-    <article><h3>天气与开放</h3><p>雷雨、大风、寒潮、冻雨或山路结冰时取消高风险路线。保护区、森林公园和景区步道可能季节性关闭，不能绕过封闭管理进入。</p></article>
-  </div>
-  <div class="gear">
-    <div><strong>脚下</strong>抓地力好的徒步鞋；雨后避免光滑鞋底。</div><div><strong>衣物</strong>速干底层、防风外层；冬季增加保暖层和手套。</div><div><strong>补给</strong>饮水、能量食物、简易急救包与垃圾袋。</div><div><strong>导航</strong>离线轨迹、充电宝、头灯和同行者联络方式。</div>
-  </div>
-</section>
-<section class="section" id="sources">
-  <p class="kicker">05 · Sources & updates</p><h2>把攻略当作出发前的检查表。</h2>
-  <p class="intro">本页路线数据是选线阶段的估算区间，非官方测绘成果。交通时刻、步道开放、门票和接驳随季节变化，出发前请以运营方最新信息为准。</p>
-  <p class="sources">轨迹检索：<a href="https://www.2bulu.com/" target="_blank" rel="noopener">两步路户外助手</a> · <a href="https://www.foooooot.com/" target="_blank" rel="noopener">六只脚</a><br>公共交通：<a href="https://www.12306.cn/" target="_blank" rel="noopener">中国铁路 12306</a> · <a href="https://www.amap.com/" target="_blank" rel="noopener">高德地图</a><br>出行原则：优先使用管理方公开开放路线；轨迹仅作辅助，不以用户上传记录替代开放许可。</p>
+  <div class="final-note"><span>LEAVE NO TRACE</span><p>轻装上山，完整下山。尊重当地社区与步道管理规定，不进入未开放区域，不留下任何垃圾。</p></div>
 </section>
 </main>
 <footer class="wrap"><span>YXM PLAN B · INTO THE GREEN</span><span>LEAVE NO TRACE · TAKE ONLY MEMORIES.</span></footer>
@@ -170,19 +301,30 @@ const DEFAULTS=[
 ];
 let rows=[],editId=null,activeRegion="all";
 const escapeHTML=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ROUTE_SLUGS={"栖霞坑古道":"qixiakeng","章里古道":"zhangli","莫干山蒋公古道":"mogan","上青古道":"shangqing","盐帮古道":"yanbang","徽杭古道":"huihang","吴越古道":"wuyue","军嶂古道":"junzhang","灵岩山—白马涧山径（灵白线）":"lingbai","覆卮山":"fuzhi","松岭古道":"songling","虞山山脊 / 雄鹰线":"yushan","陆羽古道":"luyu","黄南古道":"huangnan","南黄古道":"nanhuang"};
+const SEASONS={
+ spring:{id:"spring",names:["陆羽古道","上青古道","覆卮山","黄南古道"]},
+ summer:{id:"summer",names:["章里古道","栖霞坑古道","盐帮古道","吴越古道"]},
+ autumn:{id:"autumn",names:["莫干山蒋公古道","军嶂古道","灵岩山—白马涧山径（灵白线）","虞山山脊 / 雄鹰线"]},
+ winter:{id:"winter",names:["松岭古道","徽杭古道","南黄古道"]}
+};
+function routeRank(d){const s=(d.level||"").toLowerCase();return s.includes("偏轻")||s.includes("轻")?1:s.includes("偏上")||s.includes("较高")?3:2}
+function seasonFor(d){for(const [key,group] of Object.entries(SEASONS))if(group.names.includes(d.title))return key;return "autumn"}
 function routeHTML(r,i){
- const d=r.data||r,idx=i%IMAGES.length,region=d.region||"";
+ const d=r.data||r,idx=i%IMAGES.length,slug=ROUTE_SLUGS[d.title]||("trail-"+i);
  const query=encodeURIComponent((d.title||"徒步路线")+" "+(d.area||"浙江"));
- const mapUrl="https://uri.amap.com/search?keyword="+query;
- return '<article class="route" data-region="'+escapeHTML(region)+'"><div class="route-photo" style="background-image:url(&quot;'+IMAGES[idx]+'&quot;)"><span>TRAIL '+String(i+1).padStart(2,"0")+' · '+escapeHTML(d.terrain||"FIELD ROUTE")+'</span></div><div class="route-content"><div class="route-top"><span class="region">'+escapeHTML(d.area||"江浙沪")+'</span><span class="level">'+escapeHTML(d.level||"中等")+'</span></div><h3>'+escapeHTML(d.title||"山野路线")+'</h3><p class="route-sub">'+escapeHTML(d.form||"徒步路线")+'</p><div class="metrics"><div class="metric"><strong>'+escapeHTML(d.distance||"待核")+'</strong><span>距离</span></div><div class="metric"><strong>'+escapeHTML(d.ascent||"待核")+'</strong><span>累计爬升</span></div><div class="metric"><strong>'+escapeHTML(d.time||"待核")+'</strong><span>徒步时间</span></div></div><p class="route-desc">'+escapeHTML(d.desc||"")+'</p><details><summary>查看轨迹与出行安排</summary><div class="detail-block"><b>建议轨迹节点</b><p>'+escapeHTML(d.path||"以近期GPS轨迹为准")+'</p><b>上海公共交通</b><p>'+escapeHTML(d.transit||"请核对铁路与当地公交")+'</p><b>住宿建议</b><p>'+escapeHTML(d.stay||"优先选择可安排接驳的住宿")+'</p><b>出发前核验</b><p>'+escapeHTML(d.note||"核对开放状态、天气和末班车")+'</p><div class="route-links"><a href="https://uri.amap.com/search?keyword='+query+'" target="_blank" rel="noopener">地图搜索起点 ↗</a><a href="https://www.2bulu.com/" target="_blank" rel="noopener">两步路查轨迹 ↗</a><a href="https://www.foooooot.com/" target="_blank" rel="noopener">六只脚查轨迹 ↗</a></div></div></details>'+(document.body.classList.contains("editing")?'<div class="route-links"><a href="#" data-edit="'+escapeHTML(r.id||"")+'">编辑此路线 ✎</a><a href="#" data-delete="'+escapeHTML(r.id||"")+'">删除</a></div>':"")+'</div></article>';
+ return '<article class="route" id="trail-'+slug+'" data-region="'+escapeHTML(d.region||"")+'"><div class="route-photo" style="background-image:url(&quot;'+IMAGES[idx]+'&quot;)"><span>FIELD ROUTE · '+escapeHTML(d.terrain||"")+'</span></div><div class="route-content"><div class="route-top"><span class="region">'+escapeHTML(d.area||"江浙沪")+'</span><span class="level">'+escapeHTML(d.level||"中等")+'</span></div><h3>'+escapeHTML(d.title||"山野路线")+'</h3><p class="route-sub">'+escapeHTML(d.form||"徒步路线")+'</p><div class="metrics"><div class="metric"><strong>'+escapeHTML(d.distance||"待核")+'</strong><span>距离</span></div><div class="metric"><strong>'+escapeHTML(d.ascent||"待核")+'</strong><span>累计爬升</span></div><div class="metric"><strong>'+escapeHTML(d.time||"待核")+'</strong><span>徒步时间</span></div></div><p class="route-desc">'+escapeHTML(d.desc||"")+'</p><details><summary>查看路线与出行安排</summary><div class="detail-block"><b>建议轨迹节点</b><p>'+escapeHTML(d.path||"以近期GPS轨迹为准")+'</p><b>上海公共交通</b><p>'+escapeHTML(d.transit||"请核对铁路与当地公交")+'</p><b>住宿建议</b><p>'+escapeHTML(d.stay||"优先选择可安排接驳的住宿")+'</p><b>出发前核验</b><p>'+escapeHTML(d.note||"核对开放状态、天气和末班车")+'</p><div class="route-links"><a href="https://uri.amap.com/search?keyword='+query+'" target="_blank" rel="noopener">地图搜索 ↗</a><a href="https://www.2bulu.com/" target="_blank" rel="noopener">两步路查轨迹 ↗</a><a href="https://www.foooooot.com/" target="_blank" rel="noopener">六只脚查轨迹 ↗</a></div></div></details>'+(document.body.classList.contains("editing")?'<div class="route-links"><a href="#" data-edit="'+escapeHTML(r.id||"")+'">编辑 ✎</a><a href="#" data-delete="'+escapeHTML(r.id||"")+'">删除</a></div>':"")+'</div></article>';
 }
 function draw(){
- const grid=$("#routeGrid");grid.innerHTML="";
- const visible=rows.filter(r=>activeRegion==="all"||(r.data||r).region===activeRegion);
- visible.forEach((r,i)=>grid.insertAdjacentHTML("beforeend",routeHTML(r,i)));
- $("#routeCount").textContent=visible.length+" 条路线";
- grid.querySelectorAll("[data-edit]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const r=rows.find(x=>String(x.id)===a.dataset.edit);if(r)openEditor(r)}));
- grid.querySelectorAll("[data-delete]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const r=rows.find(x=>String(x.id)===a.dataset.delete);if(r)removeRow(r)}));
+ const visible=rows.filter(r=>r.section==="v1:routes").map(r=>({...r,_data:r.data||r}));
+ let index=0;
+ for(const [key,group] of Object.entries(SEASONS)){
+  const host=$("#routes-"+key);if(!host)continue;
+  const subset=visible.filter(r=>group.names.includes(r._data.title)).sort((a,b)=>routeRank(a._data)-routeRank(b._data));
+  host.innerHTML=subset.map(r=>routeHTML(r,index++)).join("");
+  host.querySelectorAll("[data-edit]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const r=rows.find(x=>String(x.id)===a.dataset.edit);if(r)openEditor(r)}));
+  host.querySelectorAll("[data-delete]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const r=rows.find(x=>String(x.id)===a.dataset.delete);if(r)removeRow(r)}));
+ }
 }
 function openEditor(r){
  editId=r?.id||null;const d=r?.data||{};
@@ -213,7 +355,14 @@ async function load(){
  }
  rows=data.sort((a,b)=>(a.sort||0)-(b.sort||0));$("#sync").textContent="内容同步已连接";draw();
 }
-$("#filters").addEventListener("click",e=>{const b=e.target.closest("[data-region]");if(!b)return;activeRegion=b.dataset.region;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));draw()});
+
+let slideIndex=0,slideTimer=null;
+function showSlide(n){const slides=[...document.querySelectorAll(".slide")],dots=[...document.querySelectorAll(".slide-dot")];if(!slides.length)return;slideIndex=(n+slides.length)%slides.length;slides.forEach((el,i)=>el.classList.toggle("active",i===slideIndex));dots.forEach((el,i)=>el.classList.toggle("active",i===slideIndex));$("#slideCurrent").textContent=String(slideIndex+1).padStart(2,"0")}
+function startSlides(){if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;clearInterval(slideTimer);slideTimer=setInterval(()=>showSlide(slideIndex+1),6500)}
+$("#slidePrev").addEventListener("click",()=>{showSlide(slideIndex-1);startSlides()});
+$("#slideNext").addEventListener("click",()=>{showSlide(slideIndex+1);startSlides()});
+document.querySelectorAll(".slide-dot").forEach(b=>b.addEventListener("click",()=>{showSlide(Number(b.dataset.slide));startSlides()}));
+startSlides();
 $("#editToggle").addEventListener("click",()=>{document.body.classList.toggle("editing");const on=document.body.classList.contains("editing");$("#editToggle").textContent=on?"完成编辑":"编辑攻略";$("#exportBtn").hidden=!on;draw()});
 $("#exportBtn").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(rows,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=PAGE+"-routes.json";a.click();URL.revokeObjectURL(a.href)});
 $("#cancel").addEventListener("click",()=>{$("#modal").classList.remove("open");$("#modal").setAttribute("aria-hidden","true")});
