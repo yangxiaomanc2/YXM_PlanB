@@ -112,6 +112,10 @@ footer{margin-top:90px;padding:22px 0 40px;border-top:1px solid var(--line);colo
 .map-legend{position:absolute;z-index:5;left:18px;bottom:18px;display:flex;align-items:center;gap:15px;padding:9px 12px;border:1px solid #cbd4c7;border-radius:5px;background:#f7f6efed;color:#53634f;font-size:10px;pointer-events:none}
 .map-legend i{display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;background:#607a5d;border:2px solid #f6f4e9;box-shadow:0 0 0 1px #607a5d;vertical-align:middle}
 .map-legend-note{color:#85877d}
+.track-endpoint{display:flex;align-items:center;gap:5px;padding:4px 7px;border-radius:4px;background:#f9f8f1ed;border:1px solid #d4d9cc;box-shadow:0 2px 7px #1e321e30;color:#304331;font:600 10px/1.2 var(--sans);white-space:nowrap}
+.track-endpoint i{display:block;width:9px;height:9px;border-radius:50%;background:#2fa65b;border:2px solid white;box-shadow:0 0 0 1px #2fa65b}
+.track-endpoint.finish i{background:#d66a53;box-shadow:0 0 0 1px #d66a53}
+
 /* Horizontal trail cards on the map */
 .amap-route-marker{display:inline-flex;flex-direction:row;align-items:center;gap:9px;width:max-content;max-width:190px;min-height:46px;padding:7px 11px 7px 7px;box-sizing:border-box;white-space:normal;writing-mode:horizontal-tb;direction:ltr;background:#fbfaf5;border:1px solid #c8cec0;border-radius:7px;box-shadow:0 3px 12px rgba(39,55,39,.18);cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
 .amap-route-marker:hover{transform:translateY(-2px);border-color:#71866c;box-shadow:0 6px 16px rgba(39,55,39,.24)}
@@ -383,44 +387,76 @@ const MAP_POINTS=[
  {title:"徽杭古道",area:"安徽 · 绩溪—浙江临安",slug:"huihang",coord:[118.68,30.07]}
 ];
 let trailMap=null;
+function decodePolylineB64(b64){
+ const encoded=atob(b64);let index=0,lat=0,lng=0,path=[];
+ function read(){
+  let result=0,shift=0,b;
+  do{b=encoded.charCodeAt(index++)-63;result|=(b&0x1f)<<shift;shift+=5}while(b>=0x20);
+  return (result&1)?~(result>>1):(result>>1);
+ }
+ while(index<encoded.length){
+  lat+=read();lng+=read();
+  path.push([lng/1e5,lat/1e5]);
+ }
+ return path;
+}
 async function initTrailMap(){
  const state=$("#map-load-state");
  try{
   const AMap=await AMapLoader.load({key:"ac32d2e1e58f99fae60110ea63fc19aa",version:"2.0"});
   trailMap=new AMap.Map("amap-container",{
-   zoom:7,
-   center:[120.05,30.35],
-   layers:[
-    new AMap.TileLayer.Satellite(),
-    new AMap.TileLayer.RoadNet()
-   ],
-   viewMode:"2D",
-   pitch:0,
-   rotateEnable:false,
-   pitchEnable:false,
-   resizeEnable:true
+   zoom:7,center:[120.05,30.35],
+   layers:[new AMap.TileLayer.Satellite(),new AMap.TileLayer.RoadNet()],
+   viewMode:"2D",pitch:0,rotateEnable:false,pitchEnable:false,resizeEnable:true
   });
+  const trackResponse=await fetch("tracks/tracks-encoded.json",{cache:"no-cache"});
+  if(!trackResponse.ok)throw new Error("轨迹数据加载失败："+trackResponse.status);
+  const trackData=await trackResponse.json();
+  const verifiedSlugs=new Set(Object.keys(trackData));
+  const overlays=[];
   const markers=MAP_POINTS.map((p,i)=>{
-   const content='<div class="amap-route-marker" role="button" tabindex="0" aria-label="'+p.title+'，'+p.area+'"><span class="marker-no">'+String(i+1).padStart(2,"0")+'</span><span class="marker-copy"><strong class="marker-title">'+p.title+'</strong><small class="marker-area">'+p.area+'</small></span></div>';
-   const marker=new AMap.Marker({
-    position:p.coord,
-    content,
-    offset:new AMap.Pixel(-12,-12),
-    title:p.title,
-    zIndex:100+i
-   });
+   const track=trackData[p.slug];
+   let position=p.coord;
+   if(track){
+    const path=decodePolylineB64(track.polyline_b64);
+    if(path.length<2)throw new Error(p.title+"轨迹点不足");
+    position=path[Math.floor(path.length/2)];
+    const line=new AMap.Polyline({
+     path,strokeColor:"#37a65b",strokeWeight:5,strokeOpacity:.94,
+     lineJoin:"round",lineCap:"round",showDir:true,zIndex:30
+    });
+    line.on("click",()=>{trailMap.setFitView([line],false,[70,70,70,70]);const target=document.getElementById("trail-"+p.slug);if(target)target.scrollIntoView({behavior:"smooth",block:"start"})});
+    overlays.push(line);
+    const endpoint=(point,label,kind)=>new AMap.Marker({
+     position:point,
+     content:'<div class="track-endpoint '+kind+'"><i></i><span>'+label+'</span></div>',
+     offset:new AMap.Pixel(-8,-13),zIndex:220
+    });
+    const first=path[0],last=path[path.length-1];
+    const startMarker=endpoint(first,"起点","start"),endMarker=endpoint(last,"终点","finish");
+    startMarker.on("click",()=>trailMap.setZoomAndCenter(15,first));
+    endMarker.on("click",()=>trailMap.setZoomAndCenter(15,last));
+    overlays.push(startMarker,endMarker);
+   }
+   const content='<div class="amap-route-marker" role="button" tabindex="0" aria-label="'+p.title+'，'+p.area+'"><span class="marker-no">'+String(i+1).padStart(2,"0")+'</span><span class="marker-copy"><strong class="marker-title">'+p.title+'</strong><small class="marker-area">'+p.area+(track?" · GPS轨迹":" · 轨迹待核实")+'</small></span></div>';
+   const marker=new AMap.Marker({position,content,offset:new AMap.Pixel(-12,-12),title:p.title,zIndex:100+i});
    marker.on("click",()=>{
-    const target=document.getElementById("trail-"+p.slug);
-    if(target)target.scrollIntoView({behavior:"smooth",block:"start"});
+    if(track){const path=decodePolylineB64(track.polyline_b64);const line=overlays.find(x=>x instanceof AMap.Polyline && x.getPath && x.getPath().length===path.length);if(line)trailMap.setFitView([line],false,[70,70,70,70]);}
+    const target=document.getElementById("trail-"+p.slug);if(target)target.scrollIntoView({behavior:"smooth",block:"start"});
+    if(track){
+     const info=new AMap.InfoWindow({content:'<div style="min-width:180px;color:#344535;font:12px/1.7 sans-serif"><strong>'+track.name+'</strong><br>GPS轨迹 · '+track.original_points+' 个原始点<br>记录日期：'+track.recorded_at.slice(0,10)+'<br><a href="'+track.source+'" target="_blank" rel="noopener">查看 Wikiloc 原始轨迹 ↗</a></div>',offset:new AMap.Pixel(0,-25)});
+     info.open(trailMap,position);
+    }
    });
+   overlays.push(marker);
    return marker;
   });
-  trailMap.add(markers);
-  trailMap.setFitView(markers,false,[55,55,55,55]);
+  trailMap.add(overlays);
+  trailMap.setFitView(overlays,false,[55,55,55,55]);
   if(state)state.hidden=true;
  }catch(err){
   console.error("AMap initialization failed:",err);
-  if(state){state.hidden=false;state.textContent="地图加载失败，请检查高德 Key、域名白名单及浏览器控制台。"}
+  if(state){state.hidden=false;state.textContent="地图或 GPS 轨迹加载失败："+(err.message||"请检查网络与浏览器控制台")}
  }
 }
 
